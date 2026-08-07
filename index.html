@@ -8,13 +8,11 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; -webkit-appearance: none; }
     body { background-color: #0b1329; color: #f8fafc; padding: 16px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
 
-    /* Fix Search Input Card */
+    /* Input Card */
     .search-card { background: #131c38; padding: 20px; border-radius: 16px; width: 100%; max-width: 420px; margin-bottom: 20px; border: 1px solid #1e293b; text-align: center; }
     .search-card h2 { font-size: 18px; color: #38bdf8; margin-bottom: 14px; }
     
     .input-field { width: 100%; max-width: 100%; height: 44px; padding: 0 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #334155; background: #0b1329; color: #fff; font-size: 14px; outline: none; display: block; }
-    
-    /* Safari Mobile Date Input Overflow Fix */
     input[type="date"].input-field { color-scheme: dark; min-height: 44px; line-height: 44px; }
 
     .btn-track { width: 100%; height: 44px; background: #0284c7; color: #fff; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin-top: 8px; font-size: 15px; }
@@ -22,19 +20,14 @@
     /* Tracker UI Container */
     .tracker-container { width: 100%; max-width: 420px; display: none; }
 
-    /* Top Header */
+    /* Header */
     .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px; }
     .flight-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .flight-title span { font-size: 13px; color: #94a3b8; font-weight: 500; }
     .status-badge { background: #0284c7; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: background 0.3s ease; }
     .status-badge.failed { background: #ef4444; }
 
-    /* Countdown Display */
-    .countdown-box { background: rgba(56, 189, 248, 0.1); border: 1px solid #0284c7; border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 12px; }
-    .countdown-label { font-size: 11px; color: #38bdf8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .countdown-time { font-size: 22px; font-weight: 900; color: #f8fafc; font-family: monospace; margin-top: 2px; }
-
-    /* Progress Route Header Card */
+    /* Main Route Card */
     .card { background: #131c38; border-radius: 20px; padding: 20px; margin-bottom: 12px; border: 1px solid #1e293b; }
     .route-header { display: flex; justify-content: space-between; align-items: center; }
     .airport-code { font-size: 26px; font-weight: 800; }
@@ -42,15 +35,15 @@
     
     .progress-bar-container { flex: 1; margin: 0 16px; position: relative; display: flex; align-items: center; }
     .progress-line-bg { width: 100%; height: 2px; background: #334155; position: absolute; }
-    .progress-line-fill { height: 2px; background: #38bdf8; position: absolute; width: 0%; transition: width 0.5s linear, background 0.3s ease; }
+    .progress-line-fill { height: 2px; background: #38bdf8; position: absolute; width: 0%; transition: width 0.5s linear; }
     .progress-line-fill.failed { background: #ef4444; }
-    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #38bdf8; font-size: 16px; transition: left 0.5s linear, color 0.3s ease; }
+    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #38bdf8; font-size: 16px; transition: left 0.5s linear; }
     .plane-icon.failed { color: #ef4444; }
 
     .route-stats { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; }
     .route-stats strong { color: #f8fafc; }
 
-    /* Passenger Card */
+    /* Passenger Info */
     .passenger-card { background: #131c38; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; border: 1px solid #1e293b; margin-bottom: 20px; }
     .avatar { width: 42px; height: 42px; background: #1e293b; border-radius: 50%; color: #38bdf8; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid #334155; }
     .p-name { font-size: 16px; font-weight: 700; }
@@ -79,18 +72,17 @@
     .active .event-name { color: #38bdf8; }
     .failed .event-name { color: #f87171; }
 
-    /* Alert Banner */
+    /* Alerts */
     .bottom-status-alert { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
     .bottom-status-alert.failed { color: #f87171; }
     .dot { display: inline-block; width: 8px; height: 8px; background: #38bdf8; border-radius: 50%; }
     .dot.failed { background: #ef4444; }
 
-    /* Error Box */
     .error-card { background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; border-radius: 12px; padding: 16px; display: none; margin-top: 15px; }
     .error-title { font-size: 14px; font-weight: 800; color: #f87171; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
     .error-desc { font-size: 12px; color: #fca5a5; line-height: 1.4; }
 
-    /* Boarding Pass */
+    /* Boarding Pass Ticket */
     .boarding-pass-card { background: #fdfdfd; color: #111; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #ccc; margin-top: 10px; position: relative; }
     .bp-header { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); padding: 14px 20px; border-bottom: 2px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
     .bp-brand { font-weight: 900; font-size: 20px; color: #002157; }
@@ -128,13 +120,7 @@
     
     <div class="top-header">
       <div class="flight-title" id="hdrFlight">AF 688 <span>Christopher Zayn</span></div>
-      <div class="status-badge" id="liveBadge">CHECK-IN OPEN</div>
-    </div>
-
-    <!-- Countdown Timer Card -->
-    <div class="countdown-box" id="countBox">
-      <div class="countdown-label" id="countLabel">Boarding Starts In</div>
-      <div class="countdown-time" id="countTime">00:00:15</div>
+      <div class="status-badge" id="liveBadge">SCHEDULED</div>
     </div>
 
     <!-- Live Flight Line Header -->
@@ -158,7 +144,7 @@
       </div>
 
       <div class="route-stats">
-        <div>Status: <strong id="liveStatusText">Awaiting Document Verification</strong></div>
+        <div>Status: <strong id="liveStatusText">Scheduled</strong></div>
         <div>Total Journey: <strong>20h 00m</strong></div>
       </div>
     </div>
@@ -185,8 +171,8 @@
         </div>
       </div>
 
-      <div class="timeline-item active" id="node2">
-        <div class="node"><span class="node-icon" id="nodeIcon2">●</span></div>
+      <div class="timeline-item" id="node2">
+        <div class="node"><span class="node-icon" id="nodeIcon2"></span></div>
         <div class="content">
           <div class="event-name" id="nodeTitle2">Passenger Check-In & Gate Verification</div>
           <div class="event-time">Gate A12 · 21:45 EEST</div>
@@ -217,7 +203,7 @@
         </div>
       </div>
 
-      <!-- Error Message Banner -->
+      <!-- Failure Alert Box (Only shown if current time is past 21:45) -->
       <div class="error-card" id="errorBanner">
         <div class="error-title">⚠️ DOCUMENT VERIFICATION FAILED</div>
         <div class="error-desc">
@@ -227,12 +213,12 @@
 
       <div class="bottom-status-alert" id="bottomAlert">
         <span class="dot" id="alertDot"></span>
-        <span id="bottomAlertText">PROCESSING CHECK-IN AT GATE A12</span>
+        <span id="bottomAlertText">AWAITING BOARDING SCHEDULE</span>
       </div>
 
     </div>
 
-    <!-- BOARDING PASS TICKET AT THE BOTTOM -->
+    <!-- BOARDING PASS TICKET -->
     <div class="section-title">Boarding Pass</div>
 
     <div class="boarding-pass-card">
@@ -291,7 +277,7 @@
           </div>
           <div class="bp-box">
             <div class="bp-label">BOARDING</div>
-            <div class="bp-val">22:45</div>
+            <div class="bp-val">21:45</div>
           </div>
           <div class="bp-box">
             <div class="bp-label">SEAT</div>
@@ -309,75 +295,81 @@
   </div>
 
   <script>
-    let countdownSeconds = 15;
-    let timer = null;
+    let realTimeInterval = null;
+    let flightBaseDate = null;
 
     function trackJourney() {
       const code = document.getElementById('flightNum').value.trim().toUpperCase() || "AF 688";
+      const dateVal = document.getElementById('flightDate').value;
+
       document.getElementById('hdrFlight').innerHTML = `${code} <span>Christopher Zayn</span>`;
       document.getElementById('bpFlightVal').innerText = code;
 
+      if (dateVal) {
+        flightBaseDate = new Date(dateVal);
+      } else {
+        flightBaseDate = new Date(2026, 7, 7); // Aug 7, 2026
+      }
+
       document.getElementById('trackerUI').style.display = 'block';
 
-      // Reset state
-      countdownSeconds = 15;
-      document.getElementById('progressFill').classList.remove('failed');
-      document.getElementById('planeIcon').classList.remove('failed');
-      document.getElementById('liveBadge').classList.remove('failed');
-      document.getElementById('liveBadge').innerText = 'CHECK-IN OPEN';
-      document.getElementById('liveStatusText').innerText = 'Awaiting Document Verification';
-      document.getElementById('node2').className = 'timeline-item active';
-      document.getElementById('nodeIcon2').innerText = '●';
-      document.getElementById('errorBanner').style.display = 'none';
-      document.getElementById('voidStamp').style.display = 'none';
-      document.getElementById('bottomAlert').classList.remove('failed');
-      document.getElementById('alertDot').classList.remove('failed');
-      document.getElementById('bottomAlertText').innerText = 'PROCESSING CHECK-IN AT GATE A12';
-
-      // Progress bar start
-      document.getElementById('progressFill').style.width = '15%';
-      document.getElementById('planeIcon').style.left = '15%';
-
-      if (timer) clearInterval(timer);
-      
-      timer = setInterval(() => {
-        countdownSeconds--;
-        let mins = Math.floor(countdownSeconds / 60);
-        let secs = countdownSeconds % 60;
-        document.getElementById('countTime').innerText = `00:${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
-
-        if (countdownSeconds <= 0) {
-          clearInterval(timer);
-          triggerDocumentFailure();
-        }
-      }, 1000);
+      if (realTimeInterval) clearInterval(realTimeInterval);
+      evaluateLiveStatus();
+      realTimeInterval = setInterval(evaluateLiveStatus, 1000);
     }
 
-    function triggerDocumentFailure() {
-      document.getElementById('countBox').style.borderColor = '#ef4444';
-      document.getElementById('countBox').style.background = 'rgba(239, 68, 68, 0.1)';
-      document.getElementById('countLabel').innerText = 'SYSTEM ALERT';
-      document.getElementById('countLabel').style.color = '#f87171';
-      document.getElementById('countTime').innerText = 'CHECK-IN REJECTED';
-      document.getElementById('countTime').style.color = '#f87171';
+    function evaluateLiveStatus() {
+      const now = new Date();
+      
+      const year = flightBaseDate.getFullYear();
+      const month = flightBaseDate.getMonth();
+      const day = flightBaseDate.getDate();
 
-      document.getElementById('liveBadge').classList.add('failed');
-      document.getElementById('liveBadge').innerText = 'BOARDING DENIED';
-      document.getElementById('liveStatusText').innerText = 'Document Clearance Failed';
-      document.getElementById('liveStatusText').style.color = '#f87171';
+      // Boarding Time: 21:45 EEST on the designated flight date
+      const boardingTime = new Date(year, month, day, 21, 45, 0);
 
-      document.getElementById('progressFill').classList.add('failed');
-      document.getElementById('planeIcon').classList.add('failed');
+      if (now < boardingTime) {
+        // BEFORE BOARDING: Flight is completely normal and scheduled
+        document.getElementById('liveBadge').className = 'status-badge';
+        document.getElementById('liveBadge').innerText = 'SCHEDULED';
+        document.getElementById('liveStatusText').innerText = 'Scheduled';
+        document.getElementById('liveStatusText').style.color = '#f8fafc';
 
-      document.getElementById('node2').className = 'timeline-item failed';
-      document.getElementById('nodeIcon2').innerText = '✕';
+        document.getElementById('progressFill').className = 'progress-line-fill';
+        document.getElementById('progressFill').style.width = '0%';
+        document.getElementById('planeIcon').className = 'plane-icon';
+        document.getElementById('planeIcon').style.left = '0%';
 
-      document.getElementById('errorBanner').style.display = 'block';
-      document.getElementById('bottomAlert').classList.add('failed');
-      document.getElementById('alertDot').classList.add('failed');
-      document.getElementById('bottomAlertText').innerText = 'CHECK-IN DECLINED — SEE AIRLINE AGENT';
+        document.getElementById('node2').className = 'timeline-item';
+        document.getElementById('nodeIcon2').innerText = '';
 
-      document.getElementById('voidStamp').style.display = 'block';
+        document.getElementById('errorBanner').style.display = 'none';
+        document.getElementById('bottomAlert').className = 'bottom-status-alert';
+        document.getElementById('alertDot').className = 'dot';
+        document.getElementById('bottomAlertText').innerText = 'FLIGHT SCHEDULED · BOARDING AT 21:45';
+        document.getElementById('voidStamp').style.display = 'none';
+
+      } else {
+        // AT OR AFTER 21:45: The system executes the document verification failure
+        document.getElementById('liveBadge').className = 'status-badge failed';
+        document.getElementById('liveBadge').innerText = 'BOARDING DENIED';
+        document.getElementById('liveStatusText').innerText = 'Document Clearance Failed';
+        document.getElementById('liveStatusText').style.color = '#f87171';
+
+        document.getElementById('progressFill').className = 'progress-line-fill failed';
+        document.getElementById('progressFill').style.width = '15%';
+        document.getElementById('planeIcon').className = 'plane-icon failed';
+        document.getElementById('planeIcon').style.left = '15%';
+
+        document.getElementById('node2').className = 'timeline-item failed';
+        document.getElementById('nodeIcon2').innerText = '✕';
+
+        document.getElementById('errorBanner').style.display = 'block';
+        document.getElementById('bottomAlert').className = 'bottom-status-alert failed';
+        document.getElementById('alertDot').className = 'dot failed';
+        document.getElementById('bottomAlertText').innerText = 'CHECK-IN DECLINED — SEE AIRLINE AGENT';
+        document.getElementById('voidStamp').style.display = 'block';
+      }
     }
   </script>
 </body>
