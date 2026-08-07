@@ -24,8 +24,8 @@
     .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px; }
     .flight-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .flight-title span { font-size: 13px; color: #94a3b8; font-weight: 500; }
-    .status-badge { background: #0284c7; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: background 0.3s ease; }
-    .status-badge.failed { background: #ef4444; }
+    .status-badge { background: #334155; color: #94a3b8; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: all 0.3s ease; }
+    .status-badge.failed { background: #ef4444; color: #fff; }
 
     /* Main Route Card */
     .card { background: #131c38; border-radius: 20px; padding: 20px; margin-bottom: 12px; border: 1px solid #1e293b; }
@@ -37,7 +37,7 @@
     .progress-line-bg { width: 100%; height: 2px; background: #334155; position: absolute; }
     .progress-line-fill { height: 2px; background: #38bdf8; position: absolute; width: 0%; transition: width 0.5s linear; }
     .progress-line-fill.failed { background: #ef4444; }
-    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #38bdf8; font-size: 16px; transition: left 0.5s linear; }
+    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #64748b; font-size: 16px; transition: left 0.5s linear; }
     .plane-icon.failed { color: #ef4444; }
 
     .route-stats { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; }
@@ -57,25 +57,21 @@
     .timeline-item:last-child { padding-bottom: 0; }
     .timeline-item::before { content: ''; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: #1e293b; }
     .timeline-item:last-child::before { display: none; }
-    .timeline-item.completed::before { background: #22c55e; }
     .timeline-item.failed::before { background: #ef4444; }
 
     .node { width: 24px; height: 24px; border-radius: 50%; background: #0b1329; border: 2px solid #334155; margin-right: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; flex-shrink: 0; }
-    .timeline-item.completed .node { background: #22c55e; border-color: #22c55e; color: #0b1329; }
-    .timeline-item.active .node { background: #0284c7; border-color: #38bdf8; box-shadow: 0 0 10px #0284c7; }
     .timeline-item.failed .node { background: #ef4444; border-color: #f87171; box-shadow: 0 0 10px #ef4444; color: #fff; }
     
     .node-icon { font-size: 12px; font-weight: bold; }
     .content { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; }
-    .event-name { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+    .event-name { font-size: 13px; font-weight: 600; color: #94a3b8; }
     .event-time { font-size: 11px; color: #64748b; font-weight: 500; }
-    .active .event-name { color: #38bdf8; }
     .failed .event-name { color: #f87171; }
 
     /* Alerts */
-    .bottom-status-alert { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+    .bottom-status-alert { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700; color: #94a3b8; display: flex; align-items: center; gap: 8px; }
     .bottom-status-alert.failed { color: #f87171; }
-    .dot { display: inline-block; width: 8px; height: 8px; background: #38bdf8; border-radius: 50%; }
+    .dot { display: inline-block; width: 8px; height: 8px; background: #64748b; border-radius: 50%; }
     .dot.failed { background: #ef4444; }
 
     .error-card { background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; border-radius: 12px; padding: 16px; display: none; margin-top: 15px; }
@@ -120,7 +116,7 @@
     
     <div class="top-header">
       <div class="flight-title" id="hdrFlight">AF 688 <span>Christopher Zayn</span></div>
-      <div class="status-badge" id="liveBadge">SCHEDULED</div>
+      <div class="status-badge" id="liveBadge">PENDING</div>
     </div>
 
     <!-- Live Flight Line Header -->
@@ -144,7 +140,7 @@
       </div>
 
       <div class="route-stats">
-        <div>Status: <strong id="liveStatusText">Scheduled</strong></div>
+        <div>Status: <strong id="liveStatusText">Pending Schedule</strong></div>
         <div>Total Journey: <strong>20h 00m</strong></div>
       </div>
     </div>
@@ -163,11 +159,11 @@
     
     <div class="timeline-card">
       
-      <div class="timeline-item completed" id="node1">
-        <div class="node"><span class="node-icon">✓</span></div>
+      <div class="timeline-item" id="node1">
+        <div class="node"><span class="node-icon"></span></div>
         <div class="content">
           <div class="event-name">Ticket Confirmed</div>
-          <div class="event-time">System Issued</div>
+          <div class="event-time">System Pending</div>
         </div>
       </div>
 
@@ -213,7 +209,7 @@
 
       <div class="bottom-status-alert" id="bottomAlert">
         <span class="dot" id="alertDot"></span>
-        <span id="bottomAlertText">AWAITING BOARDING SCHEDULE</span>
+        <span id="bottomAlertText">AWAITING SCHEDULED TIME</span>
       </div>
 
     </div>
@@ -329,28 +325,29 @@
       const boardingTime = new Date(year, month, day, 21, 45, 0);
 
       if (now < boardingTime) {
-        // BEFORE BOARDING: Flight is completely normal and scheduled
+        // BEFORE BOARDING: Everything sits in a clean PENDING state
         document.getElementById('liveBadge').className = 'status-badge';
-        document.getElementById('liveBadge').innerText = 'SCHEDULED';
-        document.getElementById('liveStatusText').innerText = 'Scheduled';
-        document.getElementById('liveStatusText').style.color = '#f8fafc';
+        document.getElementById('liveBadge').innerText = 'PENDING';
+        document.getElementById('liveStatusText').innerText = 'Pending Schedule';
+        document.getElementById('liveStatusText').style.color = '#94a3b8';
 
         document.getElementById('progressFill').className = 'progress-line-fill';
         document.getElementById('progressFill').style.width = '0%';
         document.getElementById('planeIcon').className = 'plane-icon';
         document.getElementById('planeIcon').style.left = '0%';
 
+        document.getElementById('node1').className = 'timeline-item';
         document.getElementById('node2').className = 'timeline-item';
         document.getElementById('nodeIcon2').innerText = '';
 
         document.getElementById('errorBanner').style.display = 'none';
         document.getElementById('bottomAlert').className = 'bottom-status-alert';
         document.getElementById('alertDot').className = 'dot';
-        document.getElementById('bottomAlertText').innerText = 'FLIGHT SCHEDULED · BOARDING AT 21:45';
+        document.getElementById('bottomAlertText').innerText = 'SCHEDULED · BOARDING AT 21:45';
         document.getElementById('voidStamp').style.display = 'none';
 
       } else {
-        // AT OR AFTER 21:45: The system executes the document verification failure
+        // AT OR AFTER 21:45: Trigger the check-in rejection
         document.getElementById('liveBadge').className = 'status-badge failed';
         document.getElementById('liveBadge').innerText = 'BOARDING DENIED';
         document.getElementById('liveStatusText').innerText = 'Document Clearance Failed';
