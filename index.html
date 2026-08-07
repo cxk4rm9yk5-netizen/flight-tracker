@@ -1,1 +1,86 @@
-# flight-tracker
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Tracker Boarding Pass</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2f5; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+    .search-box { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; text-align: center; width: 100%; max-width: 400px; }
+    input, button { padding: 10px; margin: 5px 0; font-size: 14px; width: 90%; }
+    button { background: #002060; color: white; border: none; cursor: pointer; border-radius: 4px; font-weight: bold; }
+    .card { width: 100%; max-width: 450px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 16px rgba(0,0,0,0.15); border: 1px solid #ccc; }
+    .header { background: #002060; color: white; padding: 15px; display: flex; justify-content: space-between; font-weight: bold; }
+    .body { display: flex; padding: 20px; justify-content: space-between; }
+    .col p { margin: 10px 0; font-size: 12px; color: #666; }
+    .col span { display: block; color: #111; font-size: 14px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="search-box">
+    <h2>Flight Tracker</h2>
+    <input type="text" id="flightNum" placeholder="Flight Number (e.g. AF688)">
+    <input type="date" id="flightDate">
+    <button onclick="trackFlight()">Track Flight</button>
+  </div>
+
+  <div class="card" id="boardingPass" style="display:none;">
+    <div class="header">
+      <span id="airline">AIRLINE</span>
+      <span class="title">BOARDING PASS</span>
+    </div>
+    <div class="body">
+      <div class="col">
+        <p>FLIGHT <span id="outFlight">-</span></p>
+        <p>FROM <span id="outFrom">-</span></p>
+        <p>TO <span id="outTo">-</span></p>
+      </div>
+      <div class="col">
+        <p>DATE <span id="outDate">-</span></p>
+        <p>STATUS <span id="outStatus">-</span></p>
+        <p>GATE / SEAT <span id="outGateSeat">A12 / 24A</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function trackFlight() {
+      const flight = document.getElementById('flightNum').value.trim();
+      const date = document.getElementById('flightDate').value;
+      const apiKey = 'YOUR_RAPIDAPI_KEY_HERE'; 
+
+      if (!flight || !date) {
+        alert('Please enter flight number and date');
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://aerodatabox.p.rapidapi.com/flights/number/${flight}/${date}`, {
+          headers: {
+            'x-rapidapi-key': apiKey,
+            'x-rapidapi-host': 'aerodatabox.p.rapidapi.com'
+          }
+        });
+        const data = await res.json();
+        
+        if (data && data.length > 0) {
+          const flightData = data[0];
+          document.getElementById('airline').innerText = flightData.airline?.name || 'AIRLINE';
+          document.getElementById('outFlight').innerText = flightData.number || flight;
+          document.getElementById('outFrom').innerText = `${flightData.departure?.airport?.name} (${flightData.departure?.airport?.iata})`;
+          document.getElementById('outTo').innerText = `${flightData.arrival?.airport?.name} (${flightData.arrival?.airport?.iata})`;
+          document.getElementById('outDate').innerText = date;
+          document.getElementById('outStatus').innerText = flightData.status || 'Scheduled';
+          document.getElementById('boardingPass').style.display = 'block';
+        } else {
+          alert('Flight not found');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Error fetching flight data.');
+      }
+    }
+  </script>
+</body>
+</html>
