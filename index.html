@@ -2,20 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Air France Live Tracker</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; -webkit-appearance: none; }
     body { background-color: #0b1329; color: #f8fafc; padding: 16px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
 
-    /* Input Card */
-    .search-card { background: #131c38; padding: 20px; border-radius: 16px; width: 100%; max-width: 450px; margin-bottom: 20px; border: 1px solid #1e293b; text-align: center; }
-    .search-card h2 { font-size: 18px; color: #38bdf8; margin-bottom: 12px; }
-    .search-card input, .search-card button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #334155; background: #0b1329; color: #fff; font-size: 14px; outline: none; }
-    .search-card button { background: #0284c7; font-weight: bold; border: none; cursor: pointer; margin-top: 10px; }
+    /* Fix Search Input Card */
+    .search-card { background: #131c38; padding: 20px; border-radius: 16px; width: 100%; max-width: 420px; margin-bottom: 20px; border: 1px solid #1e293b; text-align: center; }
+    .search-card h2 { font-size: 18px; color: #38bdf8; margin-bottom: 14px; }
+    
+    .input-field { width: 100%; max-width: 100%; height: 44px; padding: 0 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #334155; background: #0b1329; color: #fff; font-size: 14px; outline: none; display: block; }
+    
+    /* Safari Mobile Date Input Overflow Fix */
+    input[type="date"].input-field { color-scheme: dark; min-height: 44px; line-height: 44px; }
+
+    .btn-track { width: 100%; height: 44px; background: #0284c7; color: #fff; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin-top: 8px; font-size: 15px; }
 
     /* Tracker UI Container */
-    .tracker-container { width: 100%; max-width: 450px; display: none; }
+    .tracker-container { width: 100%; max-width: 420px; display: none; }
 
     /* Top Header */
     .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px; }
@@ -23,6 +28,11 @@
     .flight-title span { font-size: 13px; color: #94a3b8; font-weight: 500; }
     .status-badge { background: #0284c7; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: background 0.3s ease; }
     .status-badge.failed { background: #ef4444; }
+
+    /* Countdown Display */
+    .countdown-box { background: rgba(56, 189, 248, 0.1); border: 1px solid #0284c7; border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 12px; }
+    .countdown-label { font-size: 11px; color: #38bdf8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .countdown-time { font-size: 22px; font-weight: 900; color: #f8fafc; font-family: monospace; margin-top: 2px; }
 
     /* Progress Route Header Card */
     .card { background: #131c38; border-radius: 20px; padding: 20px; margin-bottom: 12px; border: 1px solid #1e293b; }
@@ -39,11 +49,6 @@
 
     .route-stats { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; }
     .route-stats strong { color: #f8fafc; }
-
-    /* Countdown Display */
-    .countdown-box { background: rgba(56, 189, 248, 0.1); border: 1px solid #0284c7; border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 12px; }
-    .countdown-label { font-size: 11px; color: #38bdf8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .countdown-time { font-size: 22px; font-weight: 900; color: #f8fafc; font-family: monospace; margin-top: 2px; }
 
     /* Passenger Card */
     .passenger-card { background: #131c38; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; border: 1px solid #1e293b; margin-bottom: 20px; }
@@ -107,17 +112,16 @@
 
     .bp-footer { text-align: center; font-size: 10px; font-weight: 700; color: #555; margin-top: 12px; padding-top: 8px; border-top: 1px dashed #ccc; }
 
-    /* Void Overlay for Pass when Failed */
-    .void-stamp { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); border: 4px solid #ef4444; color: #ef4444; font-size: 32px; font-weight: 900; padding: 8px 24px; border-radius: 8px; text-transform: uppercase; letter-spacing: 2px; display: none; opacity: 0.85; pointer-events: none; }
+    .void-stamp { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); border: 4px solid #ef4444; color: #ef4444; font-size: 28px; font-weight: 900; padding: 8px 18px; border-radius: 8px; text-transform: uppercase; letter-spacing: 2px; display: none; opacity: 0.85; pointer-events: none; }
   </style>
 </head>
 <body>
 
   <div class="search-card">
     <h2>Air France Live Tracker</h2>
-    <input type="text" id="flightNum" placeholder="Tracking Code (e.g. AF 688)">
-    <input type="date" id="flightDate">
-    <button onclick="trackJourney()">Track Journey</button>
+    <input type="text" id="flightNum" class="input-field" placeholder="Tracking Code (e.g. AF 688)">
+    <input type="date" id="flightDate" class="input-field">
+    <button class="btn-track" onclick="trackJourney()">Track Journey</button>
   </div>
 
   <div class="tracker-container" id="trackerUI">
@@ -305,7 +309,7 @@
   </div>
 
   <script>
-    let countdownSeconds = 15; // Set how many seconds the live countdown runs before failing
+    let countdownSeconds = 15;
     let timer = null;
 
     function trackJourney() {
@@ -330,13 +334,12 @@
       document.getElementById('alertDot').classList.remove('failed');
       document.getElementById('bottomAlertText').innerText = 'PROCESSING CHECK-IN AT GATE A12';
 
-      // Animate progress to initial check-in node
+      // Progress bar start
       document.getElementById('progressFill').style.width = '15%';
       document.getElementById('planeIcon').style.left = '15%';
 
       if (timer) clearInterval(timer);
       
-      // Start Countdown
       timer = setInterval(() => {
         countdownSeconds--;
         let mins = Math.floor(countdownSeconds / 60);
@@ -351,7 +354,6 @@
     }
 
     function triggerDocumentFailure() {
-      // Countdown Box update
       document.getElementById('countBox').style.borderColor = '#ef4444';
       document.getElementById('countBox').style.background = 'rgba(239, 68, 68, 0.1)';
       document.getElementById('countLabel').innerText = 'SYSTEM ALERT';
@@ -359,27 +361,22 @@
       document.getElementById('countTime').innerText = 'CHECK-IN REJECTED';
       document.getElementById('countTime').style.color = '#f87171';
 
-      // Status updates
       document.getElementById('liveBadge').classList.add('failed');
       document.getElementById('liveBadge').innerText = 'BOARDING DENIED';
       document.getElementById('liveStatusText').innerText = 'Document Clearance Failed';
       document.getElementById('liveStatusText').style.color = '#f87171';
 
-      // Progress Line update
       document.getElementById('progressFill').classList.add('failed');
       document.getElementById('planeIcon').classList.add('failed');
 
-      // Timeline Node 2 update to failed
       document.getElementById('node2').className = 'timeline-item failed';
       document.getElementById('nodeIcon2').innerText = '✕';
 
-      // Alert & Error Card updates
       document.getElementById('errorBanner').style.display = 'block';
       document.getElementById('bottomAlert').classList.add('failed');
       document.getElementById('alertDot').classList.add('failed');
       document.getElementById('bottomAlertText').innerText = 'CHECK-IN DECLINED — SEE AIRLINE AGENT';
 
-      // Stamp boarding pass
       document.getElementById('voidStamp').style.display = 'block';
     }
   </script>
