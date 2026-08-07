@@ -3,57 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flight Status Tracker</title>
+  <title>Air France Flight Tracker</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
     body { background-color: #0b1329; color: #f8fafc; padding: 16px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
 
-    /* Search Input Card */
-    .search-card { background: #131c38; padding: 20px; border-radius: 16px; width: 100%; max-width: 440px; margin-bottom: 20px; border: 1px solid #1e293b; text-align: center; }
+    /* Input Card */
+    .search-card { background: #131c38; padding: 20px; border-radius: 16px; width: 100%; max-width: 450px; margin-bottom: 20px; border: 1px solid #1e293b; text-align: center; }
     .search-card h2 { font-size: 18px; color: #38bdf8; margin-bottom: 12px; }
     .search-card input, .search-card button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #334155; background: #0b1329; color: #fff; font-size: 14px; outline: none; }
     .search-card button { background: #0284c7; font-weight: bold; border: none; cursor: pointer; margin-top: 10px; }
 
-    /* Main Container */
-    .tracker-container { width: 100%; max-width: 440px; display: none; }
+    /* Tracker UI Container */
+    .tracker-container { width: 100%; max-width: 450px; display: none; }
 
-    /* Header Bar */
+    /* Top Header */
     .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px; }
-    .flight-title { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .flight-title span { font-size: 14px; color: #94a3b8; font-weight: 500; }
+    .flight-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .flight-title span { font-size: 13px; color: #94a3b8; font-weight: 500; }
     .status-badge { background: #0284c7; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
 
-    /* Route Visualizer Card */
+    /* Progress Route Header Card */
     .card { background: #131c38; border-radius: 20px; padding: 20px; margin-bottom: 12px; border: 1px solid #1e293b; }
     .route-header { display: flex; justify-content: space-between; align-items: center; }
-    .airport-code { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+    .airport-code { font-size: 26px; font-weight: 800; }
     .airport-time { font-size: 12px; color: #94a3b8; margin-top: 2px; }
     
-    /* Progress Line with Airplane */
     .progress-bar-container { flex: 1; margin: 0 16px; position: relative; display: flex; align-items: center; }
     .progress-line-bg { width: 100%; height: 2px; background: #334155; position: absolute; }
-    .progress-line-fill { height: 2px; background: #38bdf8; position: absolute; width: 0%; transition: width 0.5s ease; }
-    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #38bdf8; font-size: 16px; transition: left 0.5s ease; }
+    .progress-line-fill { height: 2px; background: #38bdf8; position: absolute; width: 0%; transition: width 0.8s ease; }
+    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #38bdf8; font-size: 16px; transition: left 0.8s ease; }
 
     .route-stats { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; }
     .route-stats strong { color: #f8fafc; }
 
-    /* Info Grid (Stop, Layover, Date) */
+    /* Quick Grid */
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .stat-card { background: #131c38; padding: 14px 10px; border-radius: 14px; text-align: center; border: 1px solid #1e293b; }
     .stat-card .label { font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 4px; }
-    .stat-card .val { font-size: 15px; font-weight: 700; }
+    .stat-card .val { font-size: 14px; font-weight: 700; }
 
     /* Passenger Card */
     .passenger-card { background: #131c38; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; border: 1px solid #1e293b; margin-bottom: 20px; }
-    .avatar { width: 42px; height: 42px; background: #1e293b; border-radius: 50%; color: #e2e8f0; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid #334155; }
+    .avatar { width: 42px; height: 42px; background: #1e293b; border-radius: 50%; color: #38bdf8; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid #334155; }
     .p-name { font-size: 16px; font-weight: 700; }
     .p-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
     .p-sub span { color: #eab308; font-weight: 600; }
 
     /* Journey Status Timeline */
-    .timeline-title { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
-    .timeline-card { background: #131c38; padding: 20px; border-radius: 20px; border: 1px solid #1e293b; }
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 14px; color: #f8fafc; }
+    .timeline-card { background: #131c38; padding: 20px; border-radius: 20px; border: 1px solid #1e293b; margin-bottom: 28px; }
     
     .timeline-item { display: flex; position: relative; padding-bottom: 24px; }
     .timeline-item:last-child { padding-bottom: 0; }
@@ -66,38 +65,59 @@
     .timeline-item.active .node { background: #0284c7; border-color: #38bdf8; box-shadow: 0 0 10px #0284c7; }
     
     .node-icon { font-size: 12px; font-weight: bold; }
-    
     .content { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; }
-    .event-name { font-size: 14px; font-weight: 600; color: #e2e8f0; }
-    .event-time { font-size: 12px; color: #64748b; font-weight: 500; }
+    .event-name { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+    .event-time { font-size: 11px; color: #64748b; font-weight: 500; }
     .active .event-name { color: #38bdf8; }
-    .badge-inline { background: #0284c7; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+    .badge-inline { background: #0284c7; color: #fff; font-size: 9px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
 
     .bottom-status-alert { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700; color: #22c55e; display: flex; align-items: center; gap: 8px; }
+
+    /* AIR FRANCE BOARDING PASS AT THE BOTTOM */
+    .boarding-pass-card { background: #fdfdfd; color: #111; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #ccc; margin-top: 10px; }
+    .bp-header { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); padding: 14px 20px; border-bottom: 2px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
+    .bp-brand { font-weight: 900; font-size: 20px; color: #002157; }
+    .bp-brand span { color: #e10600; }
+    .bp-type { text-align: right; color: #002157; }
+    .bp-type h4 { font-size: 14px; font-weight: 800; }
+    .bp-type p { font-size: 10px; color: #666; }
+
+    .bp-body { padding: 18px; }
+    .bp-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+    .bp-label { font-size: 9px; font-weight: 800; color: #555; text-transform: uppercase; }
+    .bp-val { font-size: 14px; font-weight: 800; color: #002157; margin-top: 2px; }
+    .bp-sub { font-size: 11px; color: #666; }
+
+    .bp-strip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; text-align: center; margin-top: 14px; }
+    .bp-box { flex: 1; border-right: 1px solid #cbd5e1; }
+    .bp-box:last-child { border-right: none; }
+    .bp-box .bp-val { font-size: 13px; }
+
+    .bp-footer { text-align: center; font-size: 10px; font-weight: 700; color: #555; margin-top: 12px; padding-top: 8px; border-top: 1px dashed #ccc; }
   </style>
 </head>
 <body>
 
   <div class="search-card">
-    <h2>Flight Journey Tracker</h2>
-    <input type="text" id="flightNum" placeholder="Tracking / Flight Number (e.g. DL1963)">
+    <h2>Air France Tracker</h2>
+    <input type="text" id="flightNum" placeholder="Tracking / Flight Code (e.g. AF 688)">
     <input type="date" id="flightDate">
-    <button onclick="trackJourney()">Track Flight</button>
+    <button onclick="trackJourney()">Track Journey</button>
   </div>
 
   <div class="tracker-container" id="trackerUI">
     
     <div class="top-header">
-      <div class="flight-title">DL 1963 / DL 87 <span id="hdrName">Sebastian Robert</span></div>
-      <div class="status-badge" id="hdrBadge">IN FLIGHT</div>
+      <div class="flight-title" id="hdrFlight">AF 688 <span>Christopher Zayn</span></div>
+      <div class="status-badge">IN FLIGHT</div>
     </div>
 
-    <!-- Live Route Progress Header -->
+    <!-- Live Flight Line Header -->
     <div class="card">
       <div class="route-header">
         <div>
-          <div class="airport-code">JAN</div>
-          <div class="airport-time">15:30 CDT</div>
+          <div class="airport-code">OTP</div>
+          <div class="airport-time">22:45 local</div>
         </div>
 
         <div class="progress-bar-container">
@@ -107,44 +127,44 @@
         </div>
 
         <div style="text-align: right;">
-          <div class="airport-code">OTP</div>
-          <div class="airport-time">13:45 local +1</div>
+          <div class="airport-code">CLT</div>
+          <div class="airport-time">18:45 EDT</div>
         </div>
       </div>
 
       <div class="route-stats">
-        <div>Arrives OTP in: <strong id="timeRemaining">1h 22m</strong></div>
-        <div>Total Journey: <strong>17h 15m</strong></div>
+        <div>Status: <strong>En Route to CDG</strong></div>
+        <div>Total Journey: <strong>20h 00m</strong></div>
       </div>
     </div>
 
-    <!-- Quick Stats Grid -->
+    <!-- Stats Grid -->
     <div class="grid-3">
       <div class="stat-card">
-        <div class="label">Stop</div>
-        <div class="val">ATL</div>
+        <div class="label">Stop Over</div>
+        <div class="val">CDG</div>
       </div>
       <div class="stat-card">
         <div class="label">Layover</div>
-        <div class="val">1h 37m</div>
+        <div class="val">2h 30m</div>
       </div>
       <div class="stat-card">
         <div class="label">Date</div>
-        <div class="val" id="dispDate">27 JUL</div>
+        <div class="val" id="dispDate">07 AUG 2026</div>
       </div>
     </div>
 
     <!-- Passenger Info Card -->
     <div class="passenger-card">
-      <div class="avatar" id="avatarInitials">SR</div>
+      <div class="avatar">CZ</div>
       <div>
-        <div class="p-name" id="passengerName">Sebastian Robert</div>
-        <div class="p-sub">Seat 1A &nbsp;•&nbsp; <span>First Class</span> &nbsp;•&nbsp; Gate A12</div>
+        <div class="p-name">Christopher Zayn</div>
+        <div class="p-sub">Seat 24A &nbsp;•&nbsp; <span>Economy Class</span> &nbsp;•&nbsp; Gate A12</div>
       </div>
     </div>
 
-    <!-- Journey Timeline Nodes -->
-    <div class="timeline-title">Journey Status</div>
+    <!-- Journey Status Timeline -->
+    <div class="section-title">Journey Status</div>
     
     <div class="timeline-card">
       
@@ -152,75 +172,145 @@
         <div class="node"><span class="node-icon">✓</span></div>
         <div class="content">
           <div class="event-name">Boarding — Gate A12</div>
-          <div class="event-time">Jul 27 · 13:30 CDT</div>
-        </div>
-      </div>
-
-      <div class="timeline-item completed">
-        <div class="node"><span class="node-icon">✓</span></div>
-        <div class="content">
-          <div class="event-name">Departs JAN — DL 1963</div>
-          <div class="event-time">Jul 27 · 15:30 CDT</div>
-        </div>
-      </div>
-
-      <div class="timeline-item completed">
-        <div class="node"><span class="node-icon">✓</span></div>
-        <div class="content">
-          <div class="event-name">Arrives Atlanta (ATL)</div>
-          <div class="event-time">Jul 27 · 18:38 EDT</div>
+          <div class="event-time">Aug 7 · 21:45 EEST</div>
         </div>
       </div>
 
       <div class="timeline-item active">
         <div class="node"><span class="node-icon">●</span></div>
         <div class="content">
-          <div class="event-name">Departs ATL — DL 87 <span class="badge-inline">IN FLIGHT</span></div>
-          <div class="event-time">Jul 27 · 20:15 EDT</div>
+          <div class="event-name">Departs OTP — AF 688 <span class="badge-inline">IN FLIGHT</span></div>
+          <div class="event-time">Aug 7 · 22:45 EEST</div>
         </div>
       </div>
 
       <div class="timeline-item">
         <div class="node"></div>
         <div class="content">
-          <div class="event-name">Arrives OTP — Bucharest</div>
-          <div class="event-time">Jul 28 · 13:45 local</div>
+          <div class="event-name">Arrives Paris (CDG)</div>
+          <div class="event-time">Aug 8 · 01:00 CEST</div>
         </div>
       </div>
 
-      <div class="bottom-status-alert" id="statusAlert">
-        <span style="display:inline-block; width:8px; height:8px; background:#22c55e; border-radius:50%;"></span>
-        DL 87 IN FLIGHT · ATL → OTP
+      <div class="timeline-item">
+        <div class="node"></div>
+        <div class="content">
+          <div class="event-name">Departs CDG — Connecting Flight</div>
+          <div class="event-time">Aug 8 · 03:30 CEST</div>
+        </div>
       </div>
 
+      <div class="timeline-item">
+        <div class="node"></div>
+        <div class="content">
+          <div class="event-name">Arrives CLT — Charlotte</div>
+          <div class="event-time">Aug 8 · 18:45 EDT</div>
+        </div>
+      </div>
+
+      <div class="bottom-status-alert">
+        <span style="display:inline-block; width:8px; height:8px; background:#22c55e; border-radius:50%;"></span>
+        AF 688 IN FLIGHT · OTP → CDG
+      </div>
+
+    </div>
+
+    <!-- BOARDING PASS TICKET AT THE VERY BOTTOM -->
+    <div class="section-title">Boarding Pass</div>
+
+    <div class="boarding-pass-card">
+      <div class="bp-header">
+        <div class="bp-brand">AIRFRANCE <span>/</span></div>
+        <div class="bp-type">
+          <h4>BOARDING PASS</h4>
+          <p>ECONOMY CLASS</p>
+        </div>
+      </div>
+
+      <div class="bp-body">
+        <div class="bp-row">
+          <div>
+            <div class="bp-label">PASSENGER NAME</div>
+            <div class="bp-val">Christopher Zayn</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="bp-label">DATE</div>
+            <div class="bp-val" id="bpDateVal">07TH AUGUST 2026</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="bp-label">FROM</div>
+          <div class="bp-val" style="font-size: 13px;">Bucharest Henri Coandă Intl Airport (OTP)</div>
+          <div class="bp-sub">Bucharest, Romania</div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="bp-label">STOP OVER</div>
+          <div class="bp-val" style="font-size: 13px;">Paris Charles de Gaulle Airport (CDG)</div>
+          <div class="bp-sub">Paris, France | Layover: 2H 30M</div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="bp-label">TO</div>
+          <div class="bp-val" style="font-size: 13px;">Charlotte Douglas Intl Airport (CLT)</div>
+          <div class="bp-sub">Charlotte, North Carolina, USA</div>
+        </div>
+
+        <div class="bp-strip">
+          <div class="bp-box">
+            <div class="bp-label">FLIGHT</div>
+            <div class="bp-val" id="bpFlightVal">AF 688</div>
+          </div>
+          <div class="bp-box">
+            <div class="bp-label">DATE</div>
+            <div class="bp-val">07 AUG</div>
+          </div>
+          <div class="bp-box">
+            <div class="bp-label">GATE</div>
+            <div class="bp-val">A12</div>
+          </div>
+          <div class="bp-box">
+            <div class="bp-label">BOARDING</div>
+            <div class="bp-val">22:45</div>
+          </div>
+          <div class="bp-box">
+            <div class="bp-label">SEAT</div>
+            <div class="bp-val">24A</div>
+          </div>
+        </div>
+
+        <div class="bp-footer">
+          PLEASE BE AT THE GATE AT LEAST 60 MINUTES BEFORE DEPARTURE.<br>
+          <strong style="color: #002157; font-size: 11px;">HAVE A NICE FLIGHT!</strong>
+        </div>
+      </div>
     </div>
 
   </div>
 
   <script>
     function trackJourney() {
-      const code = document.getElementById('flightNum').value.trim();
+      const code = document.getElementById('flightNum').value.trim().toUpperCase() || "AF 688";
       const dateVal = document.getElementById('flightDate').value;
 
-      if (!code) {
-        alert('Please enter a flight or tracking number.');
-        return;
-      }
+      document.getElementById('hdrFlight').innerHTML = `${code} <span>Christopher Zayn</span>`;
+      document.getElementById('bpFlightVal').innerText = code;
 
-      // Update basic fields dynamically based on date input
       if (dateVal) {
         const d = new Date(dateVal);
-        const options = { day: 'numeric', month: 'short' };
+        const options = { day: 'numeric', month: 'short', year: 'numeric' };
+        const fullOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+        
         document.getElementById('dispDate').innerText = d.toLocaleDateString('en-US', options).toUpperCase();
+        document.getElementById('bpDateVal').innerText = d.toLocaleDateString('en-US', fullOptions).toUpperCase();
       }
 
-      // Display the timeline UI
       document.getElementById('trackerUI').style.display = 'block';
 
-      // Set animated progress bar position (Simulated at 80% flight completion)
       setTimeout(() => {
-        document.getElementById('progressFill').style.width = '80%';
-        document.getElementById('planeIcon').style.left = '80%';
+        document.getElementById('progressFill').style.width = '35%';
+        document.getElementById('planeIcon').style.left = '35%';
       }, 100);
     }
   </script>
