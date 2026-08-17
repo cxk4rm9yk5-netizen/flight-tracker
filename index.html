@@ -60,12 +60,14 @@
 
     .node { width: 24px; height: 24px; border-radius: 50%; background: #0b1329; border: 2px solid #334155; margin-right: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; flex-shrink: 0; }
     .timeline-item.completed .node { background: #22c55e; border-color: #22c55e; color: #0b1329; }
-    
+    .timeline-item.active .node { background: #0284c7; border-color: #38bdf8; box-shadow: 0 0 10px #0284c7; color: #fff; }
+
     .node-icon { font-size: 12px; font-weight: bold; }
     .content { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; }
     .event-name { font-size: 13px; font-weight: 600; color: #94a3b8; }
     .event-time { font-size: 11px; color: #64748b; font-weight: 500; }
     .completed .event-name { color: #f8fafc; }
+    .active .event-name { color: #38bdf8; }
 
     /* Bottom Alert */
     .bottom-status-alert { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
@@ -294,21 +296,26 @@
     }
 
     function evaluateLiveStatus() {
-      const now = new Date();
-      
-      // Convert current device time into San Diego Time (PDT)
-      const sanDiegoStr = now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" });
-      const sanDiegoTime = new Date(sanDiegoStr);
+      const now = new Date().getTime(); // Exact live global UTC time
 
-      // Define real schedule timestamps in UTC terms
-      const tBoarding = new Date("August 17, 2026 09:00:00 PDT");
-      const tDepart = new Date("August 17, 2026 09:30:00 PDT");
-      const tSFO = new Date("August 17, 2026 10:55:00 PDT");
-      const tMUC = new Date("August 17, 2026 16:20:00 CEST");
-      const tArrive = new Date("August 18, 2026 14:55:00 EEST");
+      // Exact Schedule Milestones in UTC:
+      // 1. Boarding SAN: Aug 17, 16:00 UTC
+      const tBoarding = Date.UTC(2026, 7, 17, 16, 0, 0); 
+      
+      // 2. Depart SAN: Aug 17, 16:30 UTC
+      const tDepart = Date.UTC(2026, 7, 17, 16, 30, 0); 
+
+      // 3. Layover SFO: Aug 17, 17:55 UTC (Ends at 20:20 UTC)
+      const tSFO = Date.UTC(2026, 7, 17, 17, 55, 0); 
+
+      // 4. Layover MUC: Aug 18, 14:20 UTC
+      const tMUC = Date.UTC(2026, 7, 18, 14, 20, 0); 
+
+      // 5. Arrival OTP (Bucharest): Aug 18, 11:55 UTC (2:55 PM EEST tomorrow)
+      const tArrive = Date.UTC(2026, 7, 18, 11, 55, 0); 
 
       if (now < tBoarding) {
-        // PHASE 0: Before 09:00 AM PDT - Neutral Pending State
+        // BEFORE BOARDING
         document.getElementById('liveBadge').className = 'status-badge';
         document.getElementById('liveBadge').innerText = 'PENDING';
         document.getElementById('liveStatusText').innerText = 'Scheduled On Time';
@@ -327,7 +334,7 @@
         document.getElementById('bottomAlertText').innerText = 'SCHEDULED · BOARDING AT 09:00 PDT';
 
       } else if (now >= tBoarding && now < tDepart) {
-        // PHASE 1: Boarding Open at Gate 17
+        // BOARDING
         document.getElementById('liveBadge').className = 'status-badge active';
         document.getElementById('liveBadge').innerText = 'BOARDING';
         document.getElementById('liveStatusText').innerText = 'Boarding in Progress';
@@ -338,62 +345,72 @@
 
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
+        resetNode('node3', 'nodeIcon3', '');
+        resetNode('node4', 'nodeIcon4', '');
+        resetNode('node5', 'nodeIcon5', '');
+        resetNode('node6', 'nodeIcon6', '');
 
         document.getElementById('bottomAlertText').innerText = 'BOARDING IN PROGRESS AT GATE 17';
 
       } else if (now >= tDepart && now < tSFO) {
-        // PHASE 2: En Route to SFO
+        // IN FLIGHT TO SFO
         document.getElementById('liveBadge').className = 'status-badge active';
         document.getElementById('liveBadge').innerText = 'IN FLIGHT';
         document.getElementById('liveStatusText').innerText = 'En Route to SFO';
         document.getElementById('liveStatusText').style.color = '#38bdf8';
 
-        document.getElementById('progressFill').style.width = '35%';
-        document.getElementById('planeIcon').style.left = '35%';
+        document.getElementById('progressFill').style.width = '30%';
+        document.getElementById('planeIcon').style.left = '30%';
 
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
         setNodeDone('node3', 'nodeIcon3', '');
+        resetNode('node4', 'nodeIcon4', '');
+        resetNode('node5', 'nodeIcon5', '');
+        resetNode('node6', 'nodeIcon6', '');
 
-        document.getElementById('bottomAlertText').innerText = 'EN ROUTE — FLIGHT LH 493';
+        document.getElementById('bottomAlertText').innerText = 'EN ROUTE — FLIGHT LH 493 TO SFO';
 
       } else if (now >= tSFO && now < tMUC) {
-        // PHASE 3: Layover SFO -> MUC
+        // LAYOVER SFO -> EN ROUTE MUC
         document.getElementById('liveBadge').className = 'status-badge active';
         document.getElementById('liveBadge').innerText = 'LAYOVER';
-        document.getElementById('liveStatusText').innerText = 'In Transit (SFO / MUC)';
+        document.getElementById('liveStatusText').innerText = 'Layover SFO (2h 25m)';
         document.getElementById('liveStatusText').style.color = '#38bdf8';
 
-        document.getElementById('progressFill').style.width = '65%';
-        document.getElementById('planeIcon').style.left = '65%';
+        document.getElementById('progressFill').style.width = '50%';
+        document.getElementById('planeIcon').style.left = '50%';
 
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
         setNodeDone('node3', 'nodeIcon3', '');
-        setNodeDone('node4', 'nodeIcon4', '');
+        setNodeActive('node4', 'nodeIcon4');
+        resetNode('node5', 'nodeIcon5', '');
+        resetNode('node6', 'nodeIcon6', '');
 
-        document.getElementById('bottomAlertText').innerText = 'TRANSIT LAYOVER IN PROGRESS';
+        document.getElementById('bottomAlertText').innerText = 'LAYOVER SFO — RELAX & RECHARGE (2H 25M)';
 
       } else if (now >= tMUC && now < tArrive) {
-        // PHASE 4: En Route to Bucharest
+        // EN ROUTE TO BUCHAREST
         document.getElementById('liveBadge').className = 'status-badge active';
         document.getElementById('liveBadge').innerText = 'IN FLIGHT';
-        document.getElementById('liveStatusText').innerText = 'En Route to Bucharest';
+        document.getElementById('liveStatusText').innerText = 'En Route to Bucharest (OTP)';
         document.getElementById('liveStatusText').style.color = '#38bdf8';
 
-        document.getElementById('progressFill').style.width = '85%';
-        document.getElementById('planeIcon').style.left = '85%';
+        document.getElementById('progressFill').style.width = '80%';
+        document.getElementById('planeIcon').style.left = '80%';
 
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
         setNodeDone('node3', 'nodeIcon3', '');
         setNodeDone('node4', 'nodeIcon4', '');
         setNodeDone('node5', 'nodeIcon5', '');
+        resetNode('node6', 'nodeIcon6', '');
 
-        document.getElementById('bottomAlertText').innerText = 'FINAL LEG TO BUCHAREST (OTP)';
+        document.getElementById('bottomAlertText').innerText = 'FINAL LEG — FLIGHT LH 1654 TO BUCHAREST';
 
       } else {
-        // PHASE 5: Arrived at OTP
+        // ARRIVED AT OTP (Tomorrow, Aug 18 after 14:55 EEST)
         document.getElementById('liveBadge').className = 'status-badge completed';
         document.getElementById('liveBadge').innerText = 'ARRIVED';
         document.getElementById('liveStatusText').innerText = 'Landed at Bucharest (OTP)';
@@ -419,6 +436,11 @@
       if (subText && nodeId === 'node1') {
         document.getElementById('nodeSub1').innerText = subText;
       }
+    }
+
+    function setNodeActive(nodeId, iconId) {
+      document.getElementById(nodeId).className = 'timeline-item active';
+      document.getElementById(iconId).innerText = '●';
     }
 
     function resetNode(nodeId, iconId, subText) {
