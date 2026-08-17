@@ -25,7 +25,8 @@
     .flight-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .flight-title span { font-size: 13px; color: #94a3b8; font-weight: 500; }
     .status-badge { background: #334155; color: #94a3b8; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: all 0.3s ease; }
-    .status-badge.failed { background: #ef4444; color: #fff; }
+    .status-badge.active { background: #0284c7; color: #fff; }
+    .status-badge.completed { background: #22c55e; color: #0b1329; }
 
     /* Main Route Card */
     .card { background: #131c38; border-radius: 20px; padding: 20px; margin-bottom: 12px; border: 1px solid #1e293b; }
@@ -36,9 +37,7 @@
     .progress-bar-container { flex: 1; margin: 0 16px; position: relative; display: flex; align-items: center; }
     .progress-line-bg { width: 100%; height: 2px; background: #334155; position: absolute; }
     .progress-line-fill { height: 2px; background: #38bdf8; position: absolute; width: 0%; transition: width 0.5s linear; }
-    .progress-line-fill.failed { background: #ef4444; }
-    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #64748b; font-size: 16px; transition: left 0.5s linear; }
-    .plane-icon.failed { color: #ef4444; }
+    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #38bdf8; font-size: 16px; transition: left 0.5s linear; }
 
     .route-stats { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; }
     .route-stats strong { color: #f8fafc; }
@@ -58,28 +57,19 @@
     .timeline-item::before { content: ''; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: #1e293b; }
     .timeline-item:last-child::before { display: none; }
     .timeline-item.completed::before { background: #22c55e; }
-    .timeline-item.failed::before { background: #ef4444; }
 
     .node { width: 24px; height: 24px; border-radius: 50%; background: #0b1329; border: 2px solid #334155; margin-right: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; flex-shrink: 0; }
     .timeline-item.completed .node { background: #22c55e; border-color: #22c55e; color: #0b1329; }
-    .timeline-item.failed .node { background: #ef4444; border-color: #f87171; box-shadow: 0 0 10px #ef4444; color: #fff; }
     
     .node-icon { font-size: 12px; font-weight: bold; }
     .content { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; }
     .event-name { font-size: 13px; font-weight: 600; color: #94a3b8; }
     .event-time { font-size: 11px; color: #64748b; font-weight: 500; }
     .completed .event-name { color: #f8fafc; }
-    .failed .event-name { color: #f87171; }
 
-    /* Alerts */
-    .bottom-status-alert { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700; color: #94a3b8; display: flex; align-items: center; gap: 8px; }
-    .bottom-status-alert.failed { color: #f87171; }
-    .dot { display: inline-block; width: 8px; height: 8px; background: #64748b; border-radius: 50%; }
-    .dot.failed { background: #ef4444; }
-
-    .error-card { background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; border-radius: 12px; padding: 16px; display: none; margin-top: 15px; }
-    .error-title { font-size: 14px; font-weight: 800; color: #f87171; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-    .error-desc { font-size: 12px; color: #fca5a5; line-height: 1.4; }
+    /* Bottom Alert */
+    .bottom-status-alert { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+    .dot { display: inline-block; width: 8px; height: 8px; background: #38bdf8; border-radius: 50%; }
 
     /* Boarding Pass Ticket */
     .boarding-pass-card { background: #fdfdfd; color: #111; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #ccc; margin-top: 10px; position: relative; }
@@ -101,8 +91,6 @@
     .bp-box .bp-val { font-size: 13px; }
 
     .bp-footer { text-align: center; font-size: 10px; font-weight: 700; color: #555; margin-top: 12px; padding-top: 8px; border-top: 1px dashed #ccc; }
-
-    .void-stamp { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); border: 4px solid #ef4444; color: #ef4444; font-size: 28px; font-weight: 900; padding: 8px 18px; border-radius: 8px; text-transform: uppercase; letter-spacing: 2px; display: none; opacity: 0.85; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -173,12 +161,12 @@
         <div class="node"><span class="node-icon" id="nodeIcon2"></span></div>
         <div class="content">
           <div class="event-name" id="nodeTitle2">Passenger Check-In & Gate Verification</div>
-          <div class="event-time">Gate 17 · 09:00 PDT</div>
+          <div class="event-time" id="nodeSub2">Gate 17 · 09:00 PDT</div>
         </div>
       </div>
 
       <div class="timeline-item" id="node3">
-        <div class="node"><span class="node-icon"></span></div>
+        <div class="node"><span class="node-icon" id="nodeIcon3"></span></div>
         <div class="content">
           <div class="event-name">Departs SAN — LH 493</div>
           <div class="event-time">09:30 PDT</div>
@@ -186,7 +174,7 @@
       </div>
 
       <div class="timeline-item" id="node4">
-        <div class="node"><span class="node-icon"></span></div>
+        <div class="node"><span class="node-icon" id="nodeIcon4"></span></div>
         <div class="content">
           <div class="event-name">Layover SFO — San Francisco</div>
           <div class="event-time">10:55 PDT (2h 25m)</div>
@@ -194,7 +182,7 @@
       </div>
 
       <div class="timeline-item" id="node5">
-        <div class="node"><span class="node-icon"></span></div>
+        <div class="node"><span class="node-icon" id="nodeIcon5"></span></div>
         <div class="content">
           <div class="event-name">Layover MUC — Munich</div>
           <div class="event-time">16:20 CEST (LH 453)</div>
@@ -202,18 +190,10 @@
       </div>
 
       <div class="timeline-item" id="node6">
-        <div class="node"><span class="node-icon"></span></div>
+        <div class="node"><span class="node-icon" id="nodeIcon6"></span></div>
         <div class="content">
           <div class="event-name">Arrives OTP — Bucharest</div>
           <div class="event-time">14:55 EEST (+1d)</div>
-        </div>
-      </div>
-
-      <!-- Failure Alert Box -->
-      <div class="error-card" id="errorBanner">
-        <div class="error-title">⚠️ DOCUMENT VERIFICATION FAILED</div>
-        <div class="error-desc">
-          System check failed: Travel documents for <strong>The Samuel van</strong> are not current or lack required transit clearance for Munich (MUC) / Bucharest (OTP). Boarding authorization has been revoked at Gate 17.
         </div>
       </div>
 
@@ -228,8 +208,6 @@
     <div class="section-title">Boarding Pass</div>
 
     <div class="boarding-pass-card">
-      <div class="void-stamp" id="voidStamp">BOARDING DENIED</div>
-      
       <div class="bp-header">
         <div class="bp-brand">Lufthansa</div>
         <div class="bp-type">
@@ -302,20 +280,11 @@
 
   <script>
     let realTimeInterval = null;
-    let flightBaseDate = null;
 
     function trackJourney() {
       const code = document.getElementById('flightNum').value.trim().toUpperCase() || "LH 493";
-      const dateVal = document.getElementById('flightDate').value;
-
       document.getElementById('hdrFlight').innerHTML = `${code} <span>The Samuel van</span>`;
       document.getElementById('bpFlightVal').innerText = code;
-
-      if (dateVal) {
-        flightBaseDate = new Date(dateVal);
-      } else {
-        flightBaseDate = new Date(2026, 7, 17); // Aug 17, 2026
-      }
 
       document.getElementById('trackerUI').style.display = 'block';
 
@@ -327,65 +296,136 @@
     function evaluateLiveStatus() {
       const now = new Date();
       
-      const year = flightBaseDate.getFullYear();
-      const month = flightBaseDate.getMonth();
-      const day = flightBaseDate.getDate();
+      // Convert current device time into San Diego Time (PDT)
+      const sanDiegoStr = now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" });
+      const sanDiegoTime = new Date(sanDiegoStr);
 
-      // Boarding Time: 09:00 PDT on August 17, 2026
-      const boardingTime = new Date(year, month, day, 9, 0, 0);
+      // Define real schedule timestamps in UTC terms
+      const tBoarding = new Date("August 17, 2026 09:00:00 PDT");
+      const tDepart = new Date("August 17, 2026 09:30:00 PDT");
+      const tSFO = new Date("August 17, 2026 10:55:00 PDT");
+      const tMUC = new Date("August 17, 2026 16:20:00 CEST");
+      const tArrive = new Date("August 18, 2026 14:55:00 EEST");
 
-      if (now < boardingTime) {
-        // BEFORE BOARDING TIME: Everything is neutral and pending
+      if (now < tBoarding) {
+        // PHASE 0: Before 09:00 AM PDT - Neutral Pending State
         document.getElementById('liveBadge').className = 'status-badge';
         document.getElementById('liveBadge').innerText = 'PENDING';
-        document.getElementById('liveStatusText').innerText = 'Pending Schedule';
+        document.getElementById('liveStatusText').innerText = 'Scheduled On Time';
         document.getElementById('liveStatusText').style.color = '#94a3b8';
 
-        document.getElementById('progressFill').className = 'progress-line-fill';
         document.getElementById('progressFill').style.width = '0%';
-        document.getElementById('planeIcon').className = 'plane-icon';
         document.getElementById('planeIcon').style.left = '0%';
 
-        document.getElementById('node1').className = 'timeline-item';
-        document.getElementById('nodeIcon1').innerText = '';
-        document.getElementById('nodeSub1').innerText = 'System Pending';
+        resetNode('node1', 'nodeIcon1', 'System Pending');
+        resetNode('node2', 'nodeIcon2', '');
+        resetNode('node3', 'nodeIcon3', '');
+        resetNode('node4', 'nodeIcon4', '');
+        resetNode('node5', 'nodeIcon5', '');
+        resetNode('node6', 'nodeIcon6', '');
 
-        document.getElementById('node2').className = 'timeline-item';
-        document.getElementById('nodeIcon2').innerText = '';
-
-        document.getElementById('errorBanner').style.display = 'none';
-        document.getElementById('bottomAlert').className = 'bottom-status-alert';
-        document.getElementById('alertDot').className = 'dot';
         document.getElementById('bottomAlertText').innerText = 'SCHEDULED · BOARDING AT 09:00 PDT';
-        document.getElementById('voidStamp').style.display = 'none';
 
-      } else {
-        // AT OR AFTER 09:00 PDT:
-        // 1. Booking Confirmed turns GREEN
-        document.getElementById('node1').className = 'timeline-item completed';
-        document.getElementById('nodeIcon1').innerText = '✓';
-        document.getElementById('nodeSub1').innerText = 'Verified';
+      } else if (now >= tBoarding && now < tDepart) {
+        // PHASE 1: Boarding Open at Gate 17
+        document.getElementById('liveBadge').className = 'status-badge active';
+        document.getElementById('liveBadge').innerText = 'BOARDING';
+        document.getElementById('liveStatusText').innerText = 'Boarding in Progress';
+        document.getElementById('liveStatusText').style.color = '#38bdf8';
 
-        // 2. Check-In turns RED (document error)
-        document.getElementById('node2').className = 'timeline-item failed';
-        document.getElementById('nodeIcon2').innerText = '✕';
-
-        // 3. Status updates
-        document.getElementById('liveBadge').className = 'status-badge failed';
-        document.getElementById('liveBadge').innerText = 'BOARDING DENIED';
-        document.getElementById('liveStatusText').innerText = 'Document Clearance Failed';
-        document.getElementById('liveStatusText').style.color = '#f87171';
-
-        document.getElementById('progressFill').className = 'progress-line-fill failed';
         document.getElementById('progressFill').style.width = '15%';
-        document.getElementById('planeIcon').className = 'plane-icon failed';
         document.getElementById('planeIcon').style.left = '15%';
 
-        document.getElementById('errorBanner').style.display = 'block';
-        document.getElementById('bottomAlert').className = 'bottom-status-alert failed';
-        document.getElementById('alertDot').className = 'dot failed';
-        document.getElementById('bottomAlertText').innerText = 'CHECK-IN DECLINED — SEE AIRLINE AGENT';
-        document.getElementById('voidStamp').style.display = 'block';
+        setNodeDone('node1', 'nodeIcon1', 'Verified');
+        setNodeDone('node2', 'nodeIcon2', '');
+
+        document.getElementById('bottomAlertText').innerText = 'BOARDING IN PROGRESS AT GATE 17';
+
+      } else if (now >= tDepart && now < tSFO) {
+        // PHASE 2: En Route to SFO
+        document.getElementById('liveBadge').className = 'status-badge active';
+        document.getElementById('liveBadge').innerText = 'IN FLIGHT';
+        document.getElementById('liveStatusText').innerText = 'En Route to SFO';
+        document.getElementById('liveStatusText').style.color = '#38bdf8';
+
+        document.getElementById('progressFill').style.width = '35%';
+        document.getElementById('planeIcon').style.left = '35%';
+
+        setNodeDone('node1', 'nodeIcon1', 'Verified');
+        setNodeDone('node2', 'nodeIcon2', '');
+        setNodeDone('node3', 'nodeIcon3', '');
+
+        document.getElementById('bottomAlertText').innerText = 'EN ROUTE — FLIGHT LH 493';
+
+      } else if (now >= tSFO && now < tMUC) {
+        // PHASE 3: Layover SFO -> MUC
+        document.getElementById('liveBadge').className = 'status-badge active';
+        document.getElementById('liveBadge').innerText = 'LAYOVER';
+        document.getElementById('liveStatusText').innerText = 'In Transit (SFO / MUC)';
+        document.getElementById('liveStatusText').style.color = '#38bdf8';
+
+        document.getElementById('progressFill').style.width = '65%';
+        document.getElementById('planeIcon').style.left = '65%';
+
+        setNodeDone('node1', 'nodeIcon1', 'Verified');
+        setNodeDone('node2', 'nodeIcon2', '');
+        setNodeDone('node3', 'nodeIcon3', '');
+        setNodeDone('node4', 'nodeIcon4', '');
+
+        document.getElementById('bottomAlertText').innerText = 'TRANSIT LAYOVER IN PROGRESS';
+
+      } else if (now >= tMUC && now < tArrive) {
+        // PHASE 4: En Route to Bucharest
+        document.getElementById('liveBadge').className = 'status-badge active';
+        document.getElementById('liveBadge').innerText = 'IN FLIGHT';
+        document.getElementById('liveStatusText').innerText = 'En Route to Bucharest';
+        document.getElementById('liveStatusText').style.color = '#38bdf8';
+
+        document.getElementById('progressFill').style.width = '85%';
+        document.getElementById('planeIcon').style.left = '85%';
+
+        setNodeDone('node1', 'nodeIcon1', 'Verified');
+        setNodeDone('node2', 'nodeIcon2', '');
+        setNodeDone('node3', 'nodeIcon3', '');
+        setNodeDone('node4', 'nodeIcon4', '');
+        setNodeDone('node5', 'nodeIcon5', '');
+
+        document.getElementById('bottomAlertText').innerText = 'FINAL LEG TO BUCHAREST (OTP)';
+
+      } else {
+        // PHASE 5: Arrived at OTP
+        document.getElementById('liveBadge').className = 'status-badge completed';
+        document.getElementById('liveBadge').innerText = 'ARRIVED';
+        document.getElementById('liveStatusText').innerText = 'Landed at Bucharest (OTP)';
+        document.getElementById('liveStatusText').style.color = '#22c55e';
+
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('planeIcon').style.left = '100%';
+
+        setNodeDone('node1', 'nodeIcon1', 'Verified');
+        setNodeDone('node2', 'nodeIcon2', '');
+        setNodeDone('node3', 'nodeIcon3', '');
+        setNodeDone('node4', 'nodeIcon4', '');
+        setNodeDone('node5', 'nodeIcon5', '');
+        setNodeDone('node6', 'nodeIcon6', '');
+
+        document.getElementById('bottomAlertText').innerText = 'JOURNEY COMPLETED SUCCESSFULLY';
+      }
+    }
+
+    function setNodeDone(nodeId, iconId, subText) {
+      document.getElementById(nodeId).className = 'timeline-item completed';
+      document.getElementById(iconId).innerText = '✓';
+      if (subText && nodeId === 'node1') {
+        document.getElementById('nodeSub1').innerText = subText;
+      }
+    }
+
+    function resetNode(nodeId, iconId, subText) {
+      document.getElementById(nodeId).className = 'timeline-item';
+      document.getElementById(iconId).innerText = '';
+      if (subText && nodeId === 'node1') {
+        document.getElementById('nodeSub1').innerText = subText;
       }
     }
   </script>
