@@ -299,133 +299,123 @@
       const now = new Date().getTime(); // Exact live global UTC time
 
       // Exact Schedule Milestones in UTC:
-      // 1. Boarding SAN: Aug 17, 16:00 UTC
-      const tBoarding = Date.UTC(2026, 7, 17, 16, 0, 0); 
-      
-      // 2. Depart SAN: Aug 17, 16:30 UTC
-      const tDepart = Date.UTC(2026, 7, 17, 16, 30, 0); 
-
-      // 3. Layover SFO: Aug 17, 17:55 UTC (Ends at 20:20 UTC)
-      const tSFO = Date.UTC(2026, 7, 17, 17, 55, 0); 
-
-      // 4. Layover MUC: Aug 18, 14:20 UTC
-      const tMUC = Date.UTC(2026, 7, 18, 14, 20, 0); 
-
-      // 5. Arrival OTP (Bucharest): Aug 18, 11:55 UTC (2:55 PM EEST tomorrow)
-      const tArrive = Date.UTC(2026, 7, 18, 11, 55, 0); 
+      const tBoarding = Date.UTC(2026, 7, 17, 16, 0, 0);   // 09:00 PDT
+      const tDepart   = Date.UTC(2026, 7, 17, 16, 30, 0);  // 09:30 PDT
+      const tSFO      = Date.UTC(2026, 7, 17, 17, 55, 0);  // 10:55 PDT (Layover Start)
+      const tSFO_End  = Date.UTC(2026, 7, 17, 20, 20, 0);  // 1:20 PM PDT (Layover End)
+      const tMUC      = Date.UTC(2026, 7, 18, 14, 20, 0);  // 16:20 CEST (Arrive MUC)
+      const tArrive   = Date.UTC(2026, 7, 18, 11, 55, 0);  // 14:55 EEST (Arrive Bucharest)
 
       if (now < tBoarding) {
-        // BEFORE BOARDING
+        // Pending Schedule
         document.getElementById('liveBadge').className = 'status-badge';
         document.getElementById('liveBadge').innerText = 'PENDING';
         document.getElementById('liveStatusText').innerText = 'Scheduled On Time';
         document.getElementById('liveStatusText').style.color = '#94a3b8';
-
         document.getElementById('progressFill').style.width = '0%';
         document.getElementById('planeIcon').style.left = '0%';
-
         resetNode('node1', 'nodeIcon1', 'System Pending');
         resetNode('node2', 'nodeIcon2', '');
         resetNode('node3', 'nodeIcon3', '');
         resetNode('node4', 'nodeIcon4', '');
         resetNode('node5', 'nodeIcon5', '');
         resetNode('node6', 'nodeIcon6', '');
-
         document.getElementById('bottomAlertText').innerText = 'SCHEDULED · BOARDING AT 09:00 PDT';
 
       } else if (now >= tBoarding && now < tDepart) {
-        // BOARDING
+        // Boarding in Progress
         document.getElementById('liveBadge').className = 'status-badge active';
         document.getElementById('liveBadge').innerText = 'BOARDING';
         document.getElementById('liveStatusText').innerText = 'Boarding in Progress';
         document.getElementById('liveStatusText').style.color = '#38bdf8';
-
         document.getElementById('progressFill').style.width = '15%';
         document.getElementById('planeIcon').style.left = '15%';
-
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
         resetNode('node3', 'nodeIcon3', '');
         resetNode('node4', 'nodeIcon4', '');
         resetNode('node5', 'nodeIcon5', '');
         resetNode('node6', 'nodeIcon6', '');
-
         document.getElementById('bottomAlertText').innerText = 'BOARDING IN PROGRESS AT GATE 17';
 
       } else if (now >= tDepart && now < tSFO) {
-        // IN FLIGHT TO SFO
+        // En Route to SFO
         document.getElementById('liveBadge').className = 'status-badge active';
         document.getElementById('liveBadge').innerText = 'IN FLIGHT';
         document.getElementById('liveStatusText').innerText = 'En Route to SFO';
         document.getElementById('liveStatusText').style.color = '#38bdf8';
-
         document.getElementById('progressFill').style.width = '30%';
         document.getElementById('planeIcon').style.left = '30%';
-
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
         setNodeDone('node3', 'nodeIcon3', '');
         resetNode('node4', 'nodeIcon4', '');
         resetNode('node5', 'nodeIcon5', '');
         resetNode('node6', 'nodeIcon6', '');
-
         document.getElementById('bottomAlertText').innerText = 'EN ROUTE — FLIGHT LH 493 TO SFO';
 
-      } else if (now >= tSFO && now < tMUC) {
-        // LAYOVER SFO -> EN ROUTE MUC
+      } else if (now >= tSFO && now < tSFO_End) {
+        // Layover at SFO
         document.getElementById('liveBadge').className = 'status-badge active';
         document.getElementById('liveBadge').innerText = 'LAYOVER';
         document.getElementById('liveStatusText').innerText = 'Layover SFO (2h 25m)';
         document.getElementById('liveStatusText').style.color = '#38bdf8';
-
-        document.getElementById('progressFill').style.width = '50%';
-        document.getElementById('planeIcon').style.left = '50%';
-
+        document.getElementById('progressFill').style.width = '45%';
+        document.getElementById('planeIcon').style.left = '45%';
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
         setNodeDone('node3', 'nodeIcon3', '');
         setNodeActive('node4', 'nodeIcon4');
         resetNode('node5', 'nodeIcon5', '');
         resetNode('node6', 'nodeIcon6', '');
-
         document.getElementById('bottomAlertText').innerText = 'LAYOVER SFO — RELAX & RECHARGE (2H 25M)';
 
+      } else if (now >= tSFO_End && now < tMUC) {
+        // In Flight to Munich (MUC)
+        document.getElementById('liveBadge').className = 'status-badge active';
+        document.getElementById('liveBadge').innerText = 'IN FLIGHT';
+        document.getElementById('liveStatusText').innerText = 'En Route to Munich (MUC)';
+        document.getElementById('liveStatusText').style.color = '#38bdf8';
+        document.getElementById('progressFill').style.width = '65%';
+        document.getElementById('planeIcon').style.left = '65%';
+        setNodeDone('node1', 'nodeIcon1', 'Verified');
+        setNodeDone('node2', 'nodeIcon2', '');
+        setNodeDone('node3', 'nodeIcon3', '');
+        setNodeDone('node4', 'nodeIcon4', '');
+        setNodeActive('node5', 'nodeIcon5');
+        resetNode('node6', 'nodeIcon6', '');
+        document.getElementById('bottomAlertText').innerText = 'EN ROUTE — FLIGHT LH 453 TO MUNICH';
+
       } else if (now >= tMUC && now < tArrive) {
-        // EN ROUTE TO BUCHAREST
+        // En Route to Bucharest (OTP)
         document.getElementById('liveBadge').className = 'status-badge active';
         document.getElementById('liveBadge').innerText = 'IN FLIGHT';
         document.getElementById('liveStatusText').innerText = 'En Route to Bucharest (OTP)';
         document.getElementById('liveStatusText').style.color = '#38bdf8';
-
-        document.getElementById('progressFill').style.width = '80%';
-        document.getElementById('planeIcon').style.left = '80%';
-
+        document.getElementById('progressFill').style.width = '85%';
+        document.getElementById('planeIcon').style.left = '85%';
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
         setNodeDone('node3', 'nodeIcon3', '');
         setNodeDone('node4', 'nodeIcon4', '');
         setNodeDone('node5', 'nodeIcon5', '');
         resetNode('node6', 'nodeIcon6', '');
-
         document.getElementById('bottomAlertText').innerText = 'FINAL LEG — FLIGHT LH 1654 TO BUCHAREST';
 
       } else {
-        // ARRIVED AT OTP (Tomorrow, Aug 18 after 14:55 EEST)
+        // Journey Completed
         document.getElementById('liveBadge').className = 'status-badge completed';
         document.getElementById('liveBadge').innerText = 'ARRIVED';
         document.getElementById('liveStatusText').innerText = 'Landed at Bucharest (OTP)';
         document.getElementById('liveStatusText').style.color = '#22c55e';
-
         document.getElementById('progressFill').style.width = '100%';
         document.getElementById('planeIcon').style.left = '100%';
-
         setNodeDone('node1', 'nodeIcon1', 'Verified');
         setNodeDone('node2', 'nodeIcon2', '');
         setNodeDone('node3', 'nodeIcon3', '');
         setNodeDone('node4', 'nodeIcon4', '');
         setNodeDone('node5', 'nodeIcon5', '');
         setNodeDone('node6', 'nodeIcon6', '');
-
         document.getElementById('bottomAlertText').innerText = 'JOURNEY COMPLETED SUCCESSFULLY';
       }
     }
