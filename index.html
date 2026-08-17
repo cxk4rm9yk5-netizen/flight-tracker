@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Air France Live Tracker</title>
+  <title>Lufthansa Flight Tracker</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; -webkit-appearance: none; }
     body { background-color: #0b1329; color: #f8fafc; padding: 16px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
@@ -45,7 +45,7 @@
 
     /* Passenger Info */
     .passenger-card { background: #131c38; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; border: 1px solid #1e293b; margin-bottom: 20px; }
-    .avatar { width: 42px; height: 42px; background: #1e293b; border-radius: 50%; color: #38bdf8; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid #334155; }
+    .avatar { width: 42px; height: 42px; background: #d97706; border-radius: 50%; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid #f59e0b; }
     .p-name { font-size: 16px; font-weight: 700; }
     .p-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
 
@@ -57,15 +57,18 @@
     .timeline-item:last-child { padding-bottom: 0; }
     .timeline-item::before { content: ''; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: #1e293b; }
     .timeline-item:last-child::before { display: none; }
+    .timeline-item.completed::before { background: #22c55e; }
     .timeline-item.failed::before { background: #ef4444; }
 
     .node { width: 24px; height: 24px; border-radius: 50%; background: #0b1329; border: 2px solid #334155; margin-right: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; flex-shrink: 0; }
+    .timeline-item.completed .node { background: #22c55e; border-color: #22c55e; color: #0b1329; }
     .timeline-item.failed .node { background: #ef4444; border-color: #f87171; box-shadow: 0 0 10px #ef4444; color: #fff; }
     
     .node-icon { font-size: 12px; font-weight: bold; }
     .content { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; }
     .event-name { font-size: 13px; font-weight: 600; color: #94a3b8; }
     .event-time { font-size: 11px; color: #64748b; font-weight: 500; }
+    .completed .event-name { color: #f8fafc; }
     .failed .event-name { color: #f87171; }
 
     /* Alerts */
@@ -80,17 +83,16 @@
 
     /* Boarding Pass Ticket */
     .boarding-pass-card { background: #fdfdfd; color: #111; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #ccc; margin-top: 10px; position: relative; }
-    .bp-header { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); padding: 14px 20px; border-bottom: 2px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
-    .bp-brand { font-weight: 900; font-size: 20px; color: #002157; }
-    .bp-brand span { color: #e10600; }
-    .bp-type { text-align: right; color: #002157; }
+    .bp-header { background: #05164d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .bp-brand { font-weight: 900; font-size: 20px; color: #fff; }
+    .bp-type { text-align: right; color: #f59e0b; }
     .bp-type h4 { font-size: 14px; font-weight: 800; }
-    .bp-type p { font-size: 10px; color: #666; }
+    .bp-type p { font-size: 10px; color: #e2e8f0; }
 
     .bp-body { padding: 18px; }
     .bp-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
     .bp-label { font-size: 9px; font-weight: 800; color: #555; text-transform: uppercase; }
-    .bp-val { font-size: 14px; font-weight: 800; color: #002157; margin-top: 2px; }
+    .bp-val { font-size: 14px; font-weight: 800; color: #05164d; margin-top: 2px; }
     .bp-sub { font-size: 11px; color: #666; }
 
     .bp-strip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; text-align: center; margin-top: 14px; }
@@ -106,8 +108,8 @@
 <body>
 
   <div class="search-card">
-    <h2>Air France Live Tracker</h2>
-    <input type="text" id="flightNum" class="input-field" placeholder="Tracking Code (e.g. AF 688)">
+    <h2>Lufthansa Flight Tracker</h2>
+    <input type="text" id="flightNum" class="input-field" placeholder="Tracking Code (e.g. LH 493)">
     <input type="date" id="flightDate" class="input-field">
     <button class="btn-track" onclick="trackJourney()">Track Journey</button>
   </div>
@@ -115,7 +117,7 @@
   <div class="tracker-container" id="trackerUI">
     
     <div class="top-header">
-      <div class="flight-title" id="hdrFlight">AF 688 <span>Christopher Zayn</span></div>
+      <div class="flight-title" id="hdrFlight">LH 493 <span>The Samuel van</span></div>
       <div class="status-badge" id="liveBadge">PENDING</div>
     </div>
 
@@ -123,8 +125,8 @@
     <div class="card">
       <div class="route-header">
         <div>
-          <div class="airport-code">OTP</div>
-          <div class="airport-time">22:45 local</div>
+          <div class="airport-code">SAN</div>
+          <div class="airport-time">09:30 PDT</div>
         </div>
 
         <div class="progress-bar-container">
@@ -134,23 +136,23 @@
         </div>
 
         <div style="text-align: right;">
-          <div class="airport-code">CLT</div>
-          <div class="airport-time">18:45 EDT</div>
+          <div class="airport-code">OTP</div>
+          <div class="airport-time">14:55 (+1d)</div>
         </div>
       </div>
 
       <div class="route-stats">
         <div>Status: <strong id="liveStatusText">Pending Schedule</strong></div>
-        <div>Total Journey: <strong>20h 00m</strong></div>
+        <div>Total Journey: <strong>17h 00m</strong></div>
       </div>
     </div>
 
     <!-- Passenger Info Card -->
     <div class="passenger-card">
-      <div class="avatar">CZ</div>
+      <div class="avatar">SV</div>
       <div>
-        <div class="p-name">Christopher Zayn</div>
-        <div class="p-sub">Seat 24A &nbsp;•&nbsp; Economy Class &nbsp;•&nbsp; Gate A12</div>
+        <div class="p-name">The Samuel van</div>
+        <div class="p-sub">Seat 1A &nbsp;•&nbsp; First Class &nbsp;•&nbsp; Gate 17</div>
       </div>
     </div>
 
@@ -160,10 +162,10 @@
     <div class="timeline-card">
       
       <div class="timeline-item" id="node1">
-        <div class="node"><span class="node-icon"></span></div>
+        <div class="node"><span class="node-icon" id="nodeIcon1"></span></div>
         <div class="content">
-          <div class="event-name">Ticket Confirmed</div>
-          <div class="event-time">System Pending</div>
+          <div class="event-name">Booking Confirmed (ABC124)</div>
+          <div class="event-time" id="nodeSub1">System Pending</div>
         </div>
       </div>
 
@@ -171,39 +173,47 @@
         <div class="node"><span class="node-icon" id="nodeIcon2"></span></div>
         <div class="content">
           <div class="event-name" id="nodeTitle2">Passenger Check-In & Gate Verification</div>
-          <div class="event-time">Gate A12 · 21:45 EEST</div>
+          <div class="event-time">Gate 17 · 09:00 PDT</div>
         </div>
       </div>
 
       <div class="timeline-item" id="node3">
         <div class="node"><span class="node-icon"></span></div>
         <div class="content">
-          <div class="event-name">Departs OTP — AF 688</div>
-          <div class="event-time">22:45 EEST</div>
+          <div class="event-name">Departs SAN — LH 493</div>
+          <div class="event-time">09:30 PDT</div>
         </div>
       </div>
 
       <div class="timeline-item" id="node4">
         <div class="node"><span class="node-icon"></span></div>
         <div class="content">
-          <div class="event-name">Arrives Paris (CDG)</div>
-          <div class="event-time">01:00 CEST</div>
+          <div class="event-name">Layover SFO — San Francisco</div>
+          <div class="event-time">10:55 PDT (2h 25m)</div>
         </div>
       </div>
 
       <div class="timeline-item" id="node5">
         <div class="node"><span class="node-icon"></span></div>
         <div class="content">
-          <div class="event-name">Arrives CLT — Charlotte</div>
-          <div class="event-time">18:45 EDT</div>
+          <div class="event-name">Layover MUC — Munich</div>
+          <div class="event-time">16:20 CEST (LH 453)</div>
         </div>
       </div>
 
-      <!-- Failure Alert Box (Only shown if current time is past 21:45) -->
+      <div class="timeline-item" id="node6">
+        <div class="node"><span class="node-icon"></span></div>
+        <div class="content">
+          <div class="event-name">Arrives OTP — Bucharest</div>
+          <div class="event-time">14:55 EEST (+1d)</div>
+        </div>
+      </div>
+
+      <!-- Failure Alert Box -->
       <div class="error-card" id="errorBanner">
         <div class="error-title">⚠️ DOCUMENT VERIFICATION FAILED</div>
         <div class="error-desc">
-          System check failed: Travel documents for <strong>Christopher Zayn</strong> are not current or lack required transit clearance for Paris (CDG). Boarding authorization has been revoked at Gate A12.
+          System check failed: Travel documents for <strong>The Samuel van</strong> are not current or lack required transit clearance for Munich (MUC) / Bucharest (OTP). Boarding authorization has been revoked at Gate 17.
         </div>
       </div>
 
@@ -221,10 +231,10 @@
       <div class="void-stamp" id="voidStamp">BOARDING DENIED</div>
       
       <div class="bp-header">
-        <div class="bp-brand">AIRFRANCE <span>/</span></div>
+        <div class="bp-brand">Lufthansa</div>
         <div class="bp-type">
-          <h4>BOARDING PASS</h4>
-          <p>ECONOMY CLASS</p>
+          <h4>FIRST CLASS</h4>
+          <p>STAR ALLIANCE MEMBER</p>
         </div>
       </div>
 
@@ -232,58 +242,58 @@
         <div class="bp-row">
           <div>
             <div class="bp-label">PASSENGER NAME</div>
-            <div class="bp-val">Christopher Zayn</div>
+            <div class="bp-val">The Samuel van</div>
           </div>
           <div style="text-align: right;">
             <div class="bp-label">DATE</div>
-            <div class="bp-val" id="bpDateVal">07TH AUGUST 2026</div>
+            <div class="bp-val" id="bpDateVal">17TH AUGUST 2026</div>
           </div>
         </div>
 
         <div style="margin-bottom: 10px;">
           <div class="bp-label">FROM</div>
-          <div class="bp-val" style="font-size: 13px;">Bucharest Henri Coandă Intl Airport (OTP)</div>
-          <div class="bp-sub">Bucharest, Romania</div>
+          <div class="bp-val" style="font-size: 13px;">San Diego Intl Airport (SAN)</div>
+          <div class="bp-sub">San Diego, California, USA</div>
         </div>
 
         <div style="margin-bottom: 10px;">
-          <div class="bp-label">STOP OVER</div>
-          <div class="bp-val" style="font-size: 13px;">Paris Charles de Gaulle Airport (CDG)</div>
-          <div class="bp-sub">Paris, France | Layover: 2H 30M</div>
+          <div class="bp-label">LAYOVERS</div>
+          <div class="bp-val" style="font-size: 13px;">SFO (San Francisco) & MUC (Munich)</div>
+          <div class="bp-sub">LH 493 ➔ LH 453 ➔ LH 1654</div>
         </div>
 
         <div style="margin-bottom: 10px;">
           <div class="bp-label">TO</div>
-          <div class="bp-val" style="font-size: 13px;">Charlotte Douglas Intl Airport (CLT)</div>
-          <div class="bp-sub">Charlotte, North Carolina, USA</div>
+          <div class="bp-val" style="font-size: 13px;">Henri Coandă Intl Airport (OTP)</div>
+          <div class="bp-sub">Bucharest, Romania</div>
         </div>
 
         <div class="bp-strip">
           <div class="bp-box">
             <div class="bp-label">FLIGHT</div>
-            <div class="bp-val" id="bpFlightVal">AF 688</div>
+            <div class="bp-val" id="bpFlightVal">LH 493</div>
           </div>
           <div class="bp-box">
             <div class="bp-label">DATE</div>
-            <div class="bp-val">07 AUG</div>
+            <div class="bp-val">17 AUG</div>
           </div>
           <div class="bp-box">
             <div class="bp-label">GATE</div>
-            <div class="bp-val">A12</div>
+            <div class="bp-val">17</div>
           </div>
           <div class="bp-box">
             <div class="bp-label">BOARDING</div>
-            <div class="bp-val">21:45</div>
+            <div class="bp-val">09:00</div>
           </div>
           <div class="bp-box">
             <div class="bp-label">SEAT</div>
-            <div class="bp-val">24A</div>
+            <div class="bp-val">1A</div>
           </div>
         </div>
 
         <div class="bp-footer">
-          PLEASE BE AT THE GATE AT LEAST 60 MINUTES BEFORE DEPARTURE.<br>
-          <strong style="color: #002157; font-size: 11px;">HAVE A NICE FLIGHT!</strong>
+          PLEASE BE AT THE GATE AT LEAST 15 MINUTES BEFORE DEPARTURE.<br>
+          <strong style="color: #05164d; font-size: 11px;">ENJOY YOUR FLIGHT!</strong>
         </div>
       </div>
     </div>
@@ -295,16 +305,16 @@
     let flightBaseDate = null;
 
     function trackJourney() {
-      const code = document.getElementById('flightNum').value.trim().toUpperCase() || "AF 688";
+      const code = document.getElementById('flightNum').value.trim().toUpperCase() || "LH 493";
       const dateVal = document.getElementById('flightDate').value;
 
-      document.getElementById('hdrFlight').innerHTML = `${code} <span>Christopher Zayn</span>`;
+      document.getElementById('hdrFlight').innerHTML = `${code} <span>The Samuel van</span>`;
       document.getElementById('bpFlightVal').innerText = code;
 
       if (dateVal) {
         flightBaseDate = new Date(dateVal);
       } else {
-        flightBaseDate = new Date(2026, 7, 7); // Aug 7, 2026
+        flightBaseDate = new Date(2026, 7, 17); // Aug 17, 2026
       }
 
       document.getElementById('trackerUI').style.display = 'block';
@@ -321,11 +331,11 @@
       const month = flightBaseDate.getMonth();
       const day = flightBaseDate.getDate();
 
-      // Boarding Time: 21:45 EEST on the designated flight date
-      const boardingTime = new Date(year, month, day, 21, 45, 0);
+      // Boarding Time: 09:00 PDT on August 17, 2026
+      const boardingTime = new Date(year, month, day, 9, 0, 0);
 
       if (now < boardingTime) {
-        // BEFORE BOARDING: Everything sits in a clean PENDING state
+        // BEFORE BOARDING TIME: Everything is neutral and pending
         document.getElementById('liveBadge').className = 'status-badge';
         document.getElementById('liveBadge').innerText = 'PENDING';
         document.getElementById('liveStatusText').innerText = 'Pending Schedule';
@@ -337,17 +347,30 @@
         document.getElementById('planeIcon').style.left = '0%';
 
         document.getElementById('node1').className = 'timeline-item';
+        document.getElementById('nodeIcon1').innerText = '';
+        document.getElementById('nodeSub1').innerText = 'System Pending';
+
         document.getElementById('node2').className = 'timeline-item';
         document.getElementById('nodeIcon2').innerText = '';
 
         document.getElementById('errorBanner').style.display = 'none';
         document.getElementById('bottomAlert').className = 'bottom-status-alert';
         document.getElementById('alertDot').className = 'dot';
-        document.getElementById('bottomAlertText').innerText = 'SCHEDULED · BOARDING AT 21:45';
+        document.getElementById('bottomAlertText').innerText = 'SCHEDULED · BOARDING AT 09:00 PDT';
         document.getElementById('voidStamp').style.display = 'none';
 
       } else {
-        // AT OR AFTER 21:45: Trigger the check-in rejection
+        // AT OR AFTER 09:00 PDT:
+        // 1. Booking Confirmed turns GREEN
+        document.getElementById('node1').className = 'timeline-item completed';
+        document.getElementById('nodeIcon1').innerText = '✓';
+        document.getElementById('nodeSub1').innerText = 'Verified';
+
+        // 2. Check-In turns RED (document error)
+        document.getElementById('node2').className = 'timeline-item failed';
+        document.getElementById('nodeIcon2').innerText = '✕';
+
+        // 3. Status updates
         document.getElementById('liveBadge').className = 'status-badge failed';
         document.getElementById('liveBadge').innerText = 'BOARDING DENIED';
         document.getElementById('liveStatusText').innerText = 'Document Clearance Failed';
@@ -357,9 +380,6 @@
         document.getElementById('progressFill').style.width = '15%';
         document.getElementById('planeIcon').className = 'plane-icon failed';
         document.getElementById('planeIcon').style.left = '15%';
-
-        document.getElementById('node2').className = 'timeline-item failed';
-        document.getElementById('nodeIcon2').innerText = '✕';
 
         document.getElementById('errorBanner').style.display = 'block';
         document.getElementById('bottomAlert').className = 'bottom-status-alert failed';
