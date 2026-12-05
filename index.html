@@ -1,445 +1,598 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Lufthansa Flight Tracker</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Tracker</title>
+
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; -webkit-appearance: none; }
-    body { background-color: #0b1329; color: #f8fafc; padding: 16px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    /* Input Card */
-    .search-card { background: #131c38; padding: 20px; border-radius: 16px; width: 100%; max-width: 420px; margin-bottom: 20px; border: 1px solid #1e293b; text-align: center; }
-    .search-card h2 { font-size: 18px; color: #38bdf8; margin-bottom: 14px; }
-    
-    .input-field { width: 100%; max-width: 100%; height: 44px; padding: 0 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #334155; background: #0b1329; color: #fff; font-size: 14px; outline: none; display: block; }
-    input[type="date"].input-field { color-scheme: dark; min-height: 44px; line-height: 44px; }
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #06152f;
+      color: #ffffff;
+      padding: 24px 16px;
+    }
 
-    .btn-track { width: 100%; height: 44px; background: #0284c7; color: #fff; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin-top: 8px; font-size: 15px; }
+    .page {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
 
-    /* Tracker UI Container */
-    .tracker-container { width: 100%; max-width: 420px; display: none; }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
 
-    /* Header */
-    .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px; }
-    .flight-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .flight-title span { font-size: 13px; color: #94a3b8; font-weight: 500; }
-    .status-badge { background: #334155; color: #94a3b8; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: all 0.3s ease; }
-    .status-badge.active { background: #0284c7; color: #fff; }
-    .status-badge.completed { background: #22c55e; color: #0b1329; }
+    .logo {
+      font-size: 14px;
+      letter-spacing: 4px;
+      font-weight: bold;
+      color: #d8e5ff;
+      margin-bottom: 12px;
+    }
 
-    /* Main Route Card */
-    .card { background: #131c38; border-radius: 20px; padding: 20px; margin-bottom: 12px; border: 1px solid #1e293b; }
-    .route-header { display: flex; justify-content: space-between; align-items: center; }
-    .airport-code { font-size: 26px; font-weight: 800; }
-    .airport-time { font-size: 12px; color: #94a3b8; margin-top: 2px; }
-    
-    .progress-bar-container { flex: 1; margin: 0 16px; position: relative; display: flex; align-items: center; }
-    .progress-line-bg { width: 100%; height: 2px; background: #334155; position: absolute; }
-    .progress-line-fill { height: 2px; background: #38bdf8; position: absolute; width: 0%; transition: width 0.5s linear; }
-    .plane-icon { position: absolute; left: 0%; transform: translateX(-50%) rotate(90deg); color: #38bdf8; font-size: 16px; transition: left 0.5s linear; }
+    .header h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      margin-bottom: 8px;
+    }
 
-    .route-stats { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; }
-    .route-stats strong { color: #f8fafc; }
+    .header p {
+      color: #aebfdf;
+      font-size: 15px;
+    }
 
-    /* Passenger Info */
-    .passenger-card { background: #131c38; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; border: 1px solid #1e293b; margin-bottom: 20px; }
-    .avatar { width: 42px; height: 42px; background: #d97706; border-radius: 50%; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid #f59e0b; }
-    .p-name { font-size: 16px; font-weight: 700; }
-    .p-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .panel {
+      background: #10264b;
+      border: 1px solid #263f6a;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    }
 
-    /* Timeline Section */
-    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 14px; color: #f8fafc; }
-    .timeline-card { background: #131c38; padding: 20px; border-radius: 20px; border: 1px solid #1e293b; margin-bottom: 28px; }
-    
-    .timeline-item { display: flex; position: relative; padding-bottom: 24px; }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-item::before { content: ''; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: #1e293b; }
-    .timeline-item:last-child::before { display: none; }
-    .timeline-item.completed::before { background: #22c55e; }
+    .form-title {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
 
-    .node { width: 24px; height: 24px; border-radius: 50%; background: #0b1329; border: 2px solid #334155; margin-right: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; flex-shrink: 0; }
-    .timeline-item.completed .node { background: #22c55e; border-color: #22c55e; color: #0b1329; }
-    .timeline-item.active .node { background: #0284c7; border-color: #38bdf8; box-shadow: 0 0 10px #0284c7; color: #fff; }
+    .form-description {
+      color: #b5c5e2;
+      line-height: 1.5;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
 
-    .node-icon { font-size: 12px; font-weight: bold; }
-    .content { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; }
-    .event-name { font-size: 13px; font-weight: 600; color: #94a3b8; }
-    .event-time { font-size: 11px; color: #64748b; font-weight: 500; }
-    .completed .event-name { color: #f8fafc; }
-    .active .event-name { color: #38bdf8; }
+    .field {
+      margin-bottom: 18px;
+    }
 
-    /* Bottom Alert */
-    .bottom-status-alert { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
-    .dot { display: inline-block; width: 8px; height: 8px; background: #38bdf8; border-radius: 50%; }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #e6edff;
+    }
 
-    /* Boarding Pass Ticket */
-    .boarding-pass-card { background: #fdfdfd; color: #111; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #ccc; margin-top: 10px; position: relative; }
-    .bp-header { background: #05164d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .bp-brand { font-weight: 900; font-size: 20px; color: #fff; }
-    .bp-type { text-align: right; color: #f59e0b; }
-    .bp-type h4 { font-size: 14px; font-weight: 800; }
-    .bp-type p { font-size: 10px; color: #e2e8f0; }
+    input {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 10px;
+      border: 1px solid #3b5683;
+      background: #071832;
+      color: #ffffff;
+      font-size: 16px;
+      outline: none;
+    }
 
-    .bp-body { padding: 18px; }
-    .bp-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
-    .bp-label { font-size: 9px; font-weight: 800; color: #555; text-transform: uppercase; }
-    .bp-val { font-size: 14px; font-weight: 800; color: #05164d; margin-top: 2px; }
-    .bp-sub { font-size: 11px; color: #666; }
+    input:focus {
+      border-color: #8fb8ff;
+      box-shadow: 0 0 0 3px rgba(143, 184, 255, 0.15);
+    }
 
-    .bp-strip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; text-align: center; margin-top: 14px; }
-    .bp-box { flex: 1; border-right: 1px solid #cbd5e1; }
-    .bp-box:last-child { border-right: none; }
-    .bp-box .bp-val { font-size: 13px; }
+    input::placeholder {
+      color: #7186ad;
+    }
 
-    .bp-footer { text-align: center; font-size: 10px; font-weight: 700; color: #555; margin-top: 12px; padding-top: 8px; border-top: 1px dashed #ccc; }
+    .submit-button {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 4px;
+      background: #d9e6ff;
+      color: #071832;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .submit-button:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .error {
+      display: none;
+      color: #ffb9b9;
+      background: #401d2a;
+      border: 1px solid #743447;
+      border-radius: 9px;
+      padding: 12px;
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .tracker {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .passenger-card {
+      background: #0a1b36;
+      border: 1px solid #2a426d;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .small-label {
+      color: #9db3d8;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .passenger-name {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .flight-number {
+      display: inline-block;
+      background: #d9e6ff;
+      color: #071832;
+      font-weight: bold;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 14px;
+    }
+
+    .route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 0;
+    }
+
+    .airport:last-child {
+      text-align: right;
+    }
+
+    .airport-code {
+      font-size: clamp(30px, 8vw, 42px);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .airport-city {
+      color: #b6c6e3;
+      font-size: 13px;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .route-line {
+      width: 100%;
+      min-width: 55px;
+      display: flex;
+      align-items: center;
+      color: #9fb9e8;
+    }
+
+    .route-line::before {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #607ca9;
+    }
+
+    .route-line span {
+      font-size: 18px;
+      margin-left: 6px;
+    }
+
+    .date-info {
+      text-align: center;
+      color: #b5c5e2;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin: 24px 0 16px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #385681;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 24px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d9e6ff;
+      border: 2px solid #10264b;
+    }
+
+    .timeline-time {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .timeline-event {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-detail {
+      color: #aebfdf;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .stopover {
+      background: #0a1b36;
+      border: 1px solid #2a426d;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px 0;
+    }
+
+    .stopover h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .stopover p {
+      color: #b5c5e2;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .notice {
+      color: #9fb2d3;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 22px;
+      border-top: 1px solid #263f6a;
+      padding-top: 16px;
+    }
+
+    .reset-button {
+      display: block;
+      margin: 20px auto 0;
+      padding: 10px 18px;
+      background: transparent;
+      border: 1px solid #48648f;
+      border-radius: 8px;
+      color: #d9e6ff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .reset-button:hover {
+      background: #19365f;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .panel {
+        padding: 20px 16px;
+      }
+
+      .route {
+        gap: 8px;
+      }
+
+      .airport-city {
+        font-size: 11px;
+      }
+
+      .route-line {
+        min-width: 35px;
+      }
+    }
   </style>
 </head>
+
 <body>
+  <main class="page">
+    <header class="header">
+      <div class="logo">LUFTHANSA</div>
+      <h1>Flight Tracker</h1>
+      <p>Enter your flight details to view your itinerary</p>
+    </header>
 
-  <div class="search-card">
-    <h2>Lufthansa Flight Tracker</h2>
-    <input type="text" id="flightNum" class="input-field" placeholder="Tracking Code (e.g. LH 493)">
-    <input type="date" id="flightDate" class="input-field">
-    <button class="btn-track" onclick="trackJourney()">Track Journey</button>
-  </div>
+    <section class="panel">
+      <div id="entryForm">
+        <h2 class="form-title">Passenger Details</h2>
+        <p class="form-description">
+          Enter the passenger name, flight number and travel date
+          shown on your booking.
+        </p>
 
-  <div class="tracker-container" id="trackerUI">
-    
-    <div class="top-header">
-      <div class="flight-title" id="hdrFlight">LH 493 <span>The Samuel van</span></div>
-      <div class="status-badge" id="liveBadge">PENDING</div>
-    </div>
-
-    <!-- Live Flight Line Header -->
-    <div class="card">
-      <div class="route-header">
-        <div>
-          <div class="airport-code">SAN</div>
-          <div class="airport-time">09:30 PDT</div>
-        </div>
-
-        <div class="progress-bar-container">
-          <div class="progress-line-bg"></div>
-          <div class="progress-line-fill" id="progressFill"></div>
-          <div class="plane-icon" id="planeIcon">✈</div>
-        </div>
-
-        <div style="text-align: right;">
-          <div class="airport-code">OTP</div>
-          <div class="airport-time">14:55 (+1d)</div>
-        </div>
-      </div>
-
-      <div class="route-stats">
-        <div>Status: <strong id="liveStatusText">Pending Schedule</strong></div>
-        <div>Total Journey: <strong>17h 00m</strong></div>
-      </div>
-    </div>
-
-    <!-- Passenger Info Card -->
-    <div class="passenger-card">
-      <div class="avatar">SV</div>
-      <div>
-        <div class="p-name">The Samuel van</div>
-        <div class="p-sub">Seat 1A &nbsp;•&nbsp; First Class &nbsp;•&nbsp; Gate 17</div>
-      </div>
-    </div>
-
-    <!-- Journey Status Timeline -->
-    <div class="section-title">Journey Status</div>
-    
-    <div class="timeline-card">
-      
-      <div class="timeline-item" id="node1">
-        <div class="node"><span class="node-icon" id="nodeIcon1"></span></div>
-        <div class="content">
-          <div class="event-name">Booking Confirmed (ABC124)</div>
-          <div class="event-time" id="nodeSub1">System Pending</div>
-        </div>
-      </div>
-
-      <div class="timeline-item" id="node2">
-        <div class="node"><span class="node-icon" id="nodeIcon2"></span></div>
-        <div class="content">
-          <div class="event-name" id="nodeTitle2">Passenger Check-In & Gate Verification</div>
-          <div class="event-time" id="nodeSub2">Gate 17 · 09:00 PDT</div>
-        </div>
-      </div>
-
-      <div class="timeline-item" id="node3">
-        <div class="node"><span class="node-icon" id="nodeIcon3"></span></div>
-        <div class="content">
-          <div class="event-name">Departs SAN — LH 493</div>
-          <div class="event-time">09:30 PDT</div>
-        </div>
-      </div>
-
-      <div class="timeline-item" id="node4">
-        <div class="node"><span class="node-icon" id="nodeIcon4"></span></div>
-        <div class="content">
-          <div class="event-name">Layover SFO — San Francisco</div>
-          <div class="event-time">10:55 PDT (2h 25m)</div>
-        </div>
-      </div>
-
-      <div class="timeline-item" id="node5">
-        <div class="node"><span class="node-icon" id="nodeIcon5"></span></div>
-        <div class="content">
-          <div class="event-name">Layover MUC — Munich</div>
-          <div class="event-time">16:20 CEST (LH 453)</div>
-        </div>
-      </div>
-
-      <div class="timeline-item" id="node6">
-        <div class="node"><span class="node-icon" id="nodeIcon6"></span></div>
-        <div class="content">
-          <div class="event-name">Arrives OTP — Bucharest</div>
-          <div class="event-time">14:55 EEST (+1d)</div>
-        </div>
-      </div>
-
-      <div class="bottom-status-alert" id="bottomAlert">
-        <span class="dot" id="alertDot"></span>
-        <span id="bottomAlertText">AWAITING SCHEDULED TIME</span>
-      </div>
-
-    </div>
-
-    <!-- BOARDING PASS TICKET -->
-    <div class="section-title">Boarding Pass</div>
-
-    <div class="boarding-pass-card">
-      <div class="bp-header">
-        <div class="bp-brand">Lufthansa</div>
-        <div class="bp-type">
-          <h4>FIRST CLASS</h4>
-          <p>STAR ALLIANCE MEMBER</p>
-        </div>
-      </div>
-
-      <div class="bp-body">
-        <div class="bp-row">
-          <div>
-            <div class="bp-label">PASSENGER NAME</div>
-            <div class="bp-val">The Samuel van</div>
+        <form id="flightForm">
+          <div class="field">
+            <label for="passengerName">Passenger full name</label>
+            <input
+              type="text"
+              id="passengerName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
           </div>
-          <div style="text-align: right;">
-            <div class="bp-label">DATE</div>
-            <div class="bp-val" id="bpDateVal">17TH AUGUST 2026</div>
+
+          <div class="field">
+            <label for="flightNumber">Flight number</label>
+            <input
+              type="text"
+              id="flightNumber"
+              placeholder="Enter flight number"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="flightDate">Flight date</label>
+            <input
+              type="date"
+              id="flightDate"
+              required
+            />
+          </div>
+
+          <button type="submit" class="submit-button">
+            Open Flight Details
+          </button>
+
+          <div id="errorMessage" class="error" role="alert"></div>
+        </form>
+      </div>
+
+      <div id="tracker" class="tracker">
+        <div class="passenger-card">
+          <div class="small-label">Passenger</div>
+          <div id="displayPassenger" class="passenger-name"></div>
+          <div class="flight-number">LH 441</div>
+        </div>
+
+        <div class="route">
+          <div class="airport">
+            <div class="airport-code">PHX</div>
+            <div class="airport-city">Phoenix, Arizona</div>
+          </div>
+
+          <div class="route-line">
+            <span>✈</span>
+          </div>
+
+          <div class="airport">
+            <div class="airport-code">FRA</div>
+            <div class="airport-city">Frankfurt, Germany</div>
           </div>
         </div>
 
-        <div style="margin-bottom: 10px;">
-          <div class="bp-label">FROM</div>
-          <div class="bp-val" style="font-size: 13px;">San Diego Intl Airport (SAN)</div>
-          <div class="bp-sub">San Diego, California, USA</div>
+        <div class="date-info">
+          Monday, December 7, 2026
         </div>
 
-        <div style="margin-bottom: 10px;">
-          <div class="bp-label">LAYOVERS</div>
-          <div class="bp-val" style="font-size: 13px;">SFO (San Francisco) & MUC (Munich)</div>
-          <div class="bp-sub">LH 493 ➔ LH 453 ➔ LH 1654</div>
-        </div>
+        <h2 class="section-title">Flight Schedule</h2>
 
-        <div style="margin-bottom: 10px;">
-          <div class="bp-label">TO</div>
-          <div class="bp-val" style="font-size: 13px;">Henri Coandă Intl Airport (OTP)</div>
-          <div class="bp-sub">Bucharest, Romania</div>
-        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">8:40 AM</div>
+            <div class="timeline-event">Boarding begins</div>
+            <div class="timeline-detail">
+              Phoenix Sky Harbor · Terminal 4 · Gate 14
+            </div>
+          </div>
 
-        <div class="bp-strip">
-          <div class="bp-box">
-            <div class="bp-label">FLIGHT</div>
-            <div class="bp-val" id="bpFlightVal">LH 493</div>
+          <div class="timeline-item">
+            <div class="timeline-time">10:10 AM</div>
+            <div class="timeline-event">Scheduled departure</div>
+            <div class="timeline-detail">
+              Phoenix (PHX) to Frankfurt (FRA)
+            </div>
           </div>
-          <div class="bp-box">
-            <div class="bp-label">DATE</div>
-            <div class="bp-val">17 AUG</div>
-          </div>
-          <div class="bp-box">
-            <div class="bp-label">GATE</div>
-            <div class="bp-val">17</div>
-          </div>
-          <div class="bp-box">
-            <div class="bp-label">BOARDING</div>
-            <div class="bp-val">09:00</div>
-          </div>
-          <div class="bp-box">
-            <div class="bp-label">SEAT</div>
-            <div class="bp-val">1A</div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">5:30 AM</div>
+            <div class="timeline-event">Scheduled arrival in Frankfurt</div>
+            <div class="timeline-detail">
+              Tuesday, December 8 · Frankfurt Airport
+            </div>
           </div>
         </div>
 
-        <div class="bp-footer">
-          PLEASE BE AT THE GATE AT LEAST 15 MINUTES BEFORE DEPARTURE.<br>
-          <strong style="color: #05164d; font-size: 11px;">ENJOY YOUR FLIGHT!</strong>
+        <div class="stopover">
+          <h3>Frankfurt stopover</h3>
+          <p>
+            Scheduled connection time: 2 hours 15 minutes.
+            Check the airport screens for your connecting gate
+            and terminal.
+          </p>
         </div>
+
+        <h2 class="section-title">Connecting Flight</h2>
+
+        <div class="passenger-card">
+          <div class="small-label">Second flight</div>
+          <div class="flight-number">LH 232</div>
+
+          <div class="route">
+            <div class="airport">
+              <div class="airport-code">FRA</div>
+              <div class="airport-city">Frankfurt</div>
+            </div>
+
+            <div class="route-line">
+              <span>✈</span>
+            </div>
+
+            <div class="airport">
+              <div class="airport-code">FCO</div>
+              <div class="airport-city">Rome, Italy</div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-time">7:45 AM</div>
+              <div class="timeline-event">Scheduled departure</div>
+              <div class="timeline-detail">
+                Frankfurt (FRA) to Rome (FCO)
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time">10:00 AM</div>
+              <div class="timeline-event">Scheduled arrival in Rome</div>
+              <div class="timeline-detail">
+                Tuesday, December 8, 2026 · Rome Fiumicino
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="notice">
+          This page displays the itinerary entered in the code.
+          It does not receive live aircraft location, gate changes,
+          delays or airline updates. Verify your flight details and
+          schedule with Lufthansa before travelling.
+        </p>
+
+        <button id="resetButton" class="reset-button" type="button">
+          Back to Passenger Details
+        </button>
       </div>
-    </div>
-
-  </div>
+    </section>
+  </main>
 
   <script>
-    let realTimeInterval = null;
+    const form = document.getElementById("flightForm");
+    const entryForm = document.getElementById("entryForm");
+    const tracker = document.getElementById("tracker");
+    const errorMessage = document.getElementById("errorMessage");
 
-    function trackJourney() {
-      const code = document.getElementById('flightNum').value.trim().toUpperCase() || "LH 493";
-      document.getElementById('hdrFlight').innerHTML = `${code} <span>The Samuel van</span>`;
-      document.getElementById('bpFlightVal').innerText = code;
+    const passengerNameInput = document.getElementById("passengerName");
+    const flightNumberInput = document.getElementById("flightNumber");
+    const flightDateInput = document.getElementById("flightDate");
 
-      document.getElementById('trackerUI').style.display = 'block';
+    const displayPassenger = document.getElementById("displayPassenger");
+    const resetButton = document.getElementById("resetButton");
 
-      if (realTimeInterval) clearInterval(realTimeInterval);
-      evaluateLiveStatus();
-      realTimeInterval = setInterval(evaluateLiveStatus, 1000);
-    }
+    // Correct flight number and date for this tracker.
+    const correctFlightNumber = "LH441";
+    const correctFlightDate = "2026-12-07";
 
-    function evaluateLiveStatus() {
-      const now = new Date().getTime(); // Exact live global UTC time
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-      // Exact Schedule Milestones in UTC:
-      const tBoarding = Date.UTC(2026, 7, 17, 16, 0, 0);   // 09:00 PDT
-      const tDepart   = Date.UTC(2026, 7, 17, 16, 30, 0);  // 09:30 PDT
-      const tSFO      = Date.UTC(2026, 7, 17, 17, 55, 0);  // 10:55 PDT (Layover Start)
-      const tSFO_End  = Date.UTC(2026, 7, 17, 20, 20, 0);  // 1:20 PM PDT (Layover End)
-      const tMUC      = Date.UTC(2026, 7, 18, 14, 20, 0);  // 16:20 CEST (Arrive MUC)
-      const tArrive   = Date.UTC(2026, 7, 18, 11, 55, 0);  // 14:55 EEST (Arrive Bucharest)
+      const passengerName = passengerNameInput.value.trim();
 
-      if (now < tBoarding) {
-        // Pending Schedule
-        document.getElementById('liveBadge').className = 'status-badge';
-        document.getElementById('liveBadge').innerText = 'PENDING';
-        document.getElementById('liveStatusText').innerText = 'Scheduled On Time';
-        document.getElementById('liveStatusText').style.color = '#94a3b8';
-        document.getElementById('progressFill').style.width = '0%';
-        document.getElementById('planeIcon').style.left = '0%';
-        resetNode('node1', 'nodeIcon1', 'System Pending');
-        resetNode('node2', 'nodeIcon2', '');
-        resetNode('node3', 'nodeIcon3', '');
-        resetNode('node4', 'nodeIcon4', '');
-        resetNode('node5', 'nodeIcon5', '');
-        resetNode('node6', 'nodeIcon6', '');
-        document.getElementById('bottomAlertText').innerText = 'SCHEDULED · BOARDING AT 09:00 PDT';
+      const enteredFlightNumber = flightNumberInput.value
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, "");
 
-      } else if (now >= tBoarding && now < tDepart) {
-        // Boarding in Progress
-        document.getElementById('liveBadge').className = 'status-badge active';
-        document.getElementById('liveBadge').innerText = 'BOARDING';
-        document.getElementById('liveStatusText').innerText = 'Boarding in Progress';
-        document.getElementById('liveStatusText').style.color = '#38bdf8';
-        document.getElementById('progressFill').style.width = '15%';
-        document.getElementById('planeIcon').style.left = '15%';
-        setNodeDone('node1', 'nodeIcon1', 'Verified');
-        setNodeDone('node2', 'nodeIcon2', '');
-        resetNode('node3', 'nodeIcon3', '');
-        resetNode('node4', 'nodeIcon4', '');
-        resetNode('node5', 'nodeIcon5', '');
-        resetNode('node6', 'nodeIcon6', '');
-        document.getElementById('bottomAlertText').innerText = 'BOARDING IN PROGRESS AT GATE 17';
+      const enteredFlightDate = flightDateInput.value;
 
-      } else if (now >= tDepart && now < tSFO) {
-        // En Route to SFO
-        document.getElementById('liveBadge').className = 'status-badge active';
-        document.getElementById('liveBadge').innerText = 'IN FLIGHT';
-        document.getElementById('liveStatusText').innerText = 'En Route to SFO';
-        document.getElementById('liveStatusText').style.color = '#38bdf8';
-        document.getElementById('progressFill').style.width = '30%';
-        document.getElementById('planeIcon').style.left = '30%';
-        setNodeDone('node1', 'nodeIcon1', 'Verified');
-        setNodeDone('node2', 'nodeIcon2', '');
-        setNodeDone('node3', 'nodeIcon3', '');
-        resetNode('node4', 'nodeIcon4', '');
-        resetNode('node5', 'nodeIcon5', '');
-        resetNode('node6', 'nodeIcon6', '');
-        document.getElementById('bottomAlertText').innerText = 'EN ROUTE — FLIGHT LH 493 TO SFO';
+      errorMessage.style.display = "none";
+      errorMessage.textContent = "";
 
-      } else if (now >= tSFO && now < tSFO_End) {
-        // Layover at SFO
-        document.getElementById('liveBadge').className = 'status-badge active';
-        document.getElementById('liveBadge').innerText = 'LAYOVER';
-        document.getElementById('liveStatusText').innerText = 'Layover SFO (2h 25m)';
-        document.getElementById('liveStatusText').style.color = '#38bdf8';
-        document.getElementById('progressFill').style.width = '45%';
-        document.getElementById('planeIcon').style.left = '45%';
-        setNodeDone('node1', 'nodeIcon1', 'Verified');
-        setNodeDone('node2', 'nodeIcon2', '');
-        setNodeDone('node3', 'nodeIcon3', '');
-        setNodeActive('node4', 'nodeIcon4');
-        resetNode('node5', 'nodeIcon5', '');
-        resetNode('node6', 'nodeIcon6', '');
-        document.getElementById('bottomAlertText').innerText = 'LAYOVER SFO — RELAX & RECHARGE (2H 25M)';
-
-      } else if (now >= tSFO_End && now < tMUC) {
-        // In Flight to Munich (MUC)
-        document.getElementById('liveBadge').className = 'status-badge active';
-        document.getElementById('liveBadge').innerText = 'IN FLIGHT';
-        document.getElementById('liveStatusText').innerText = 'En Route to Munich (MUC)';
-        document.getElementById('liveStatusText').style.color = '#38bdf8';
-        document.getElementById('progressFill').style.width = '65%';
-        document.getElementById('planeIcon').style.left = '65%';
-        setNodeDone('node1', 'nodeIcon1', 'Verified');
-        setNodeDone('node2', 'nodeIcon2', '');
-        setNodeDone('node3', 'nodeIcon3', '');
-        setNodeDone('node4', 'nodeIcon4', '');
-        setNodeActive('node5', 'nodeIcon5');
-        resetNode('node6', 'nodeIcon6', '');
-        document.getElementById('bottomAlertText').innerText = 'EN ROUTE — FLIGHT LH 453 TO MUNICH';
-
-      } else if (now >= tMUC && now < tArrive) {
-        // En Route to Bucharest (OTP)
-        document.getElementById('liveBadge').className = 'status-badge active';
-        document.getElementById('liveBadge').innerText = 'IN FLIGHT';
-        document.getElementById('liveStatusText').innerText = 'En Route to Bucharest (OTP)';
-        document.getElementById('liveStatusText').style.color = '#38bdf8';
-        document.getElementById('progressFill').style.width = '85%';
-        document.getElementById('planeIcon').style.left = '85%';
-        setNodeDone('node1', 'nodeIcon1', 'Verified');
-        setNodeDone('node2', 'nodeIcon2', '');
-        setNodeDone('node3', 'nodeIcon3', '');
-        setNodeDone('node4', 'nodeIcon4', '');
-        setNodeDone('node5', 'nodeIcon5', '');
-        resetNode('node6', 'nodeIcon6', '');
-        document.getElementById('bottomAlertText').innerText = 'FINAL LEG — FLIGHT LH 1654 TO BUCHAREST';
-
-      } else {
-        // Journey Completed
-        document.getElementById('liveBadge').className = 'status-badge completed';
-        document.getElementById('liveBadge').innerText = 'ARRIVED';
-        document.getElementById('liveStatusText').innerText = 'Landed at Bucharest (OTP)';
-        document.getElementById('liveStatusText').style.color = '#22c55e';
-        document.getElementById('progressFill').style.width = '100%';
-        document.getElementById('planeIcon').style.left = '100%';
-        setNodeDone('node1', 'nodeIcon1', 'Verified');
-        setNodeDone('node2', 'nodeIcon2', '');
-        setNodeDone('node3', 'nodeIcon3', '');
-        setNodeDone('node4', 'nodeIcon4', '');
-        setNodeDone('node5', 'nodeIcon5', '');
-        setNodeDone('node6', 'nodeIcon6', '');
-        document.getElementById('bottomAlertText').innerText = 'JOURNEY COMPLETED SUCCESSFULLY';
+      if (!passengerName) {
+        showError("Please enter the passenger's full name.");
+        return;
       }
-    }
 
-    function setNodeDone(nodeId, iconId, subText) {
-      document.getElementById(nodeId).className = 'timeline-item completed';
-      document.getElementById(iconId).innerText = '✓';
-      if (subText && nodeId === 'node1') {
-        document.getElementById('nodeSub1').innerText = subText;
+      if (enteredFlightNumber !== correctFlightNumber) {
+        showError("Please enter the correct flight number: LH441.");
+        return;
       }
-    }
 
-    function setNodeActive(nodeId, iconId) {
-      document.getElementById(nodeId).className = 'timeline-item active';
-      document.getElementById(iconId).innerText = '●';
-    }
-
-    function resetNode(nodeId, iconId, subText) {
-      document.getElementById(nodeId).className = 'timeline-item';
-      document.getElementById(iconId).innerText = '';
-      if (subText && nodeId === 'node1') {
-        document.getElementById('nodeSub1').innerText = subText;
+      if (enteredFlightDate !== correctFlightDate) {
+        showError("Please select the correct flight date: December 7, 2026.");
+        return;
       }
+
+      displayPassenger.textContent = passengerName;
+
+      entryForm.style.display = "none";
+      tracker.style.display = "block";
+    });
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = "block";
     }
+
+    resetButton.addEventListener("click", function () {
+      tracker.style.display = "none";
+      entryForm.style.display = "block";
+
+      form.reset();
+
+      errorMessage.style.display = "none";
+      errorMessage.textContent = "";
+
+      displayPassenger.textContent = "";
+    });
   </script>
 </body>
 </html>
