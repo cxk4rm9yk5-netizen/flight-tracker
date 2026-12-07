@@ -2,8 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Flight Tracker</title>
 
   <style>
@@ -15,47 +15,46 @@
 
     body {
       min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
       background: #06152f;
-      color: #ffffff;
-      padding: 24px 16px;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 24px 14px;
     }
 
     .page {
-      width: 100%;
       max-width: 760px;
-      margin: 0 auto;
+      margin: auto;
     }
 
     .header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 25px;
     }
 
     .logo {
-      font-size: 14px;
-      letter-spacing: 4px;
+      color: #d9e6ff;
       font-weight: bold;
-      color: #d8e5ff;
+      letter-spacing: 4px;
+      font-size: 14px;
       margin-bottom: 12px;
     }
 
-    .header h1 {
+    h1 {
       font-size: clamp(28px, 6vw, 42px);
       margin-bottom: 8px;
     }
 
     .header p {
       color: #aebfdf;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .panel {
       background: #10264b;
       border: 1px solid #263f6a;
       border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+      padding: 24px;
+      box-shadow: 0 18px 45px #0004;
     }
 
     .form-title {
@@ -63,11 +62,11 @@
       margin-bottom: 8px;
     }
 
-    .form-description {
+    .description {
       color: #b5c5e2;
+      font-size: 14px;
       line-height: 1.5;
       margin-bottom: 22px;
-      font-size: 14px;
     }
 
     .field {
@@ -76,107 +75,128 @@
 
     label {
       display: block;
-      margin-bottom: 8px;
       font-size: 14px;
       font-weight: bold;
-      color: #e6edff;
+      margin-bottom: 8px;
     }
 
     input {
       width: 100%;
-      padding: 14px 15px;
-      border-radius: 10px;
+      padding: 14px;
       border: 1px solid #3b5683;
+      border-radius: 10px;
       background: #071832;
-      color: #ffffff;
+      color: white;
       font-size: 16px;
       outline: none;
     }
 
     input:focus {
       border-color: #8fb8ff;
-      box-shadow: 0 0 0 3px rgba(143, 184, 255, 0.15);
+      box-shadow: 0 0 0 3px #8fb8ff22;
     }
 
     input::placeholder {
       color: #7186ad;
     }
 
-    .submit-button {
+    button {
+      cursor: pointer;
+    }
+
+    .main-button {
       width: 100%;
-      border: none;
-      border-radius: 10px;
       padding: 15px;
-      margin-top: 4px;
+      border: 0;
+      border-radius: 10px;
       background: #d9e6ff;
       color: #071832;
       font-size: 16px;
       font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s ease;
+      margin-top: 4px;
     }
 
-    .submit-button:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
+    .main-button:hover {
+      background: white;
     }
 
     .error {
       display: none;
-      color: #ffb9b9;
+      margin-top: 15px;
+      padding: 12px;
       background: #401d2a;
       border: 1px solid #743447;
       border-radius: 9px;
-      padding: 12px;
-      margin-top: 16px;
+      color: #ffb9b9;
       font-size: 14px;
-      line-height: 1.4;
     }
 
     .tracker {
       display: none;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
-    .passenger-card {
+    .card {
       background: #0a1b36;
       border: 1px solid #2a426d;
       border-radius: 14px;
       padding: 20px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .small-label {
       color: #9db3d8;
       font-size: 11px;
       letter-spacing: 2px;
-      margin-bottom: 8px;
       text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
     .passenger-name {
       font-size: 24px;
       font-weight: bold;
-      margin-bottom: 14px;
       overflow-wrap: anywhere;
+      margin-bottom: 12px;
     }
 
-    .flight-number {
+    .flight-badge {
       display: inline-block;
+      padding: 7px 12px;
       background: #d9e6ff;
       color: #071832;
-      font-weight: bold;
       border-radius: 6px;
-      padding: 7px 12px;
-      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status {
+      color: #d9e6ff;
+      background: #1b3b67;
+      border-radius: 20px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .countdown {
+      color: #b5c5e2;
+      font-size: 13px;
+      text-align: right;
     }
 
     .route {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1fr 1.5fr 1fr;
       align-items: center;
-      gap: 14px;
-      padding: 24px 0;
+      gap: 10px;
+      margin: 25px 0 18px;
     }
 
     .airport:last-child {
@@ -186,41 +206,61 @@
     .airport-code {
       font-size: clamp(30px, 8vw, 42px);
       font-weight: bold;
-      letter-spacing: 1px;
     }
 
     .airport-city {
-      color: #b6c6e3;
-      font-size: 13px;
-      margin-top: 6px;
-      line-height: 1.4;
+      color: #b5c5e2;
+      font-size: 12px;
+      margin-top: 5px;
     }
 
-    .route-line {
-      width: 100%;
-      min-width: 55px;
+    .flight-track {
+      position: relative;
+      height: 42px;
       display: flex;
       align-items: center;
-      color: #9fb9e8;
     }
 
-    .route-line::before {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: #607ca9;
+    .track-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 5px;
+      background: #304b75;
+      overflow: hidden;
     }
 
-    .route-line span {
-      font-size: 18px;
-      margin-left: 6px;
+    .track-progress {
+      height: 100%;
+      width: 0%;
+      background: #d9e6ff;
+      border-radius: 5px;
+      transition: width 0.8s linear;
     }
 
-    .date-info {
-      text-align: center;
+    .moving-plane {
+      position: absolute;
+      left: 0%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 27px;
+      z-index: 2;
+      transition: left 0.8s linear;
+      filter: drop-shadow(0 0 7px #9fc5ff);
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
       color: #b5c5e2;
-      font-size: 14px;
-      margin-bottom: 22px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .progress-percent {
+      color: white;
+      font-weight: bold;
     }
 
     .section-title {
@@ -304,9 +344,9 @@
       color: #9fb2d3;
       font-size: 12px;
       line-height: 1.5;
-      margin-top: 22px;
       border-top: 1px solid #263f6a;
       padding-top: 16px;
+      margin-top: 22px;
     }
 
     .reset-button {
@@ -317,7 +357,6 @@
       border: 1px solid #48648f;
       border-radius: 8px;
       color: #d9e6ff;
-      cursor: pointer;
       font-size: 14px;
     }
 
@@ -326,24 +365,16 @@
     }
 
     @media (max-width: 520px) {
-      body {
-        padding: 18px 12px;
-      }
-
       .panel {
         padding: 20px 16px;
       }
 
       .route {
-        gap: 8px;
+        grid-template-columns: 1fr 1.2fr 1fr;
       }
 
       .airport-city {
-        font-size: 11px;
-      }
-
-      .route-line {
-        min-width: 35px;
+        font-size: 10px;
       }
     }
   </style>
@@ -354,108 +385,126 @@
     <header class="header">
       <div class="logo">LUFTHANSA</div>
       <h1>Flight Tracker</h1>
-      <p>Enter your flight details to view your itinerary</p>
+      <p>Enter your flight details to view your journey</p>
     </header>
 
     <section class="panel">
       <div id="entryForm">
         <h2 class="form-title">Passenger Details</h2>
-        <p class="form-description">
+        <p class="description">
           Enter the passenger name, flight number and travel date
-          shown on your booking.
+          shown on your ticket.
         </p>
 
         <form id="flightForm">
           <div class="field">
             <label for="passengerName">Passenger full name</label>
             <input
-              type="text"
               id="passengerName"
+              type="text"
               placeholder="Enter your full name"
-              autocomplete="name"
               required
-            />
+            >
           </div>
 
           <div class="field">
             <label for="flightNumber">Flight number</label>
             <input
-              type="text"
               id="flightNumber"
+              type="text"
               placeholder="Enter flight number"
-              autocomplete="off"
               required
-            />
+            >
           </div>
 
           <div class="field">
             <label for="flightDate">Flight date</label>
             <input
-              type="date"
               id="flightDate"
+              type="date"
               required
-            />
+            >
           </div>
 
-          <button type="submit" class="submit-button">
+          <button class="main-button" type="submit">
             Open Flight Details
           </button>
 
-          <div id="errorMessage" class="error" role="alert"></div>
+          <div id="errorMessage" class="error"></div>
         </form>
       </div>
 
       <div id="tracker" class="tracker">
-        <div class="passenger-card">
+        <div class="card">
           <div class="small-label">Passenger</div>
           <div id="displayPassenger" class="passenger-name"></div>
-          <div class="flight-number">LH 441</div>
+          <span class="flight-badge">LH 441</span>
         </div>
 
-        <div class="route">
-          <div class="airport">
-            <div class="airport-code">PHX</div>
-            <div class="airport-city">Phoenix, Arizona</div>
+        <div class="card">
+          <div class="status-row">
+            <div id="flightStatus" class="status">Scheduled</div>
+            <div id="countdown" class="countdown">Calculating...</div>
           </div>
 
-          <div class="route-line">
-            <span>✈</span>
+          <div class="route">
+            <div class="airport">
+              <div class="airport-code">PHX</div>
+              <div class="airport-city">Phoenix</div>
+            </div>
+
+            <div>
+              <div class="flight-track">
+                <div class="track-line">
+                  <div id="trackProgress" class="track-progress"></div>
+                </div>
+                <div id="movingPlane" class="moving-plane">✈</div>
+              </div>
+
+              <div class="progress-info">
+                <span>Flight progress</span>
+                <span id="progressPercent" class="progress-percent">0%</span>
+              </div>
+            </div>
+
+            <div class="airport">
+              <div class="airport-code">FRA</div>
+              <div class="airport-city">Frankfurt</div>
+            </div>
           </div>
 
-          <div class="airport">
-            <div class="airport-code">FRA</div>
-            <div class="airport-city">Frankfurt, Germany</div>
+          <div class="progress-info">
+            <span>Scheduled departure</span>
+            <span>10:10 AM Arizona</span>
           </div>
-        </div>
-
-        <div class="date-info">
-          Monday, December 7, 2026
         </div>
 
         <h2 class="section-title">Flight Schedule</h2>
 
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-time">8:40 AM</div>
-            <div class="timeline-event">Boarding begins</div>
-            <div class="timeline-detail">
-              Phoenix Sky Harbor · Terminal 4 · Gate 14
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-time">8:40 AM</div>
+              <div class="timeline-event">Boarding begins</div>
+              <div class="timeline-detail">
+                Phoenix · Terminal 4 · Gate 14
+              </div>
             </div>
-          </div>
 
-          <div class="timeline-item">
-            <div class="timeline-time">10:10 AM</div>
-            <div class="timeline-event">Scheduled departure</div>
-            <div class="timeline-detail">
-              Phoenix (PHX) to Frankfurt (FRA)
+            <div class="timeline-item">
+              <div class="timeline-time">10:10 AM</div>
+              <div class="timeline-event">Scheduled departure</div>
+              <div class="timeline-detail">
+                Phoenix (PHX) to Frankfurt (FRA)
+              </div>
             </div>
-          </div>
 
-          <div class="timeline-item">
-            <div class="timeline-time">5:30 AM</div>
-            <div class="timeline-event">Scheduled arrival in Frankfurt</div>
-            <div class="timeline-detail">
-              Tuesday, December 8 · Frankfurt Airport
+            <div class="timeline-item">
+              <div class="timeline-time">5:30 AM</div>
+              <div class="timeline-event">Scheduled arrival in Frankfurt</div>
+              <div class="timeline-detail">
+                Tuesday, December 8
+              </div>
             </div>
           </div>
         </div>
@@ -464,16 +513,15 @@
           <h3>Frankfurt stopover</h3>
           <p>
             Scheduled connection time: 2 hours 15 minutes.
-            Check the airport screens for your connecting gate
-            and terminal.
+            Check airport screens for your connecting gate.
           </p>
         </div>
 
         <h2 class="section-title">Connecting Flight</h2>
 
-        <div class="passenger-card">
+        <div class="card">
           <div class="small-label">Second flight</div>
-          <div class="flight-number">LH 232</div>
+          <span class="flight-badge">LH 232</span>
 
           <div class="route">
             <div class="airport">
@@ -481,13 +529,23 @@
               <div class="airport-city">Frankfurt</div>
             </div>
 
-            <div class="route-line">
-              <span>✈</span>
+            <div>
+              <div class="flight-track">
+                <div class="track-line">
+                  <div id="trackProgress2" class="track-progress"></div>
+                </div>
+                <div id="movingPlane2" class="moving-plane">✈</div>
+              </div>
+
+              <div class="progress-info">
+                <span>Flight progress</span>
+                <span id="progressPercent2" class="progress-percent">0%</span>
+              </div>
             </div>
 
             <div class="airport">
               <div class="airport-code">FCO</div>
-              <div class="airport-city">Rome, Italy</div>
+              <div class="airport-city">Rome</div>
             </div>
           </div>
 
@@ -496,7 +554,7 @@
               <div class="timeline-time">7:45 AM</div>
               <div class="timeline-event">Scheduled departure</div>
               <div class="timeline-detail">
-                Frankfurt (FRA) to Rome (FCO)
+                Frankfurt to Rome
               </div>
             </div>
 
@@ -504,17 +562,16 @@
               <div class="timeline-time">10:00 AM</div>
               <div class="timeline-event">Scheduled arrival in Rome</div>
               <div class="timeline-detail">
-                Tuesday, December 8, 2026 · Rome Fiumicino
+                Tuesday, December 8
               </div>
             </div>
           </div>
         </div>
 
         <p class="notice">
-          This page displays the itinerary entered in the code.
-          It does not receive live aircraft location, gate changes,
-          delays or airline updates. Verify your flight details and
-          schedule with Lufthansa before travelling.
+          This is a scheduled animation. It moves automatically using
+          the times programmed below. It does not show the real aircraft's
+          GPS position or live airline updates.
         </p>
 
         <button id="resetButton" class="reset-button" type="button">
@@ -535,46 +592,89 @@
     const flightDateInput = document.getElementById("flightDate");
 
     const displayPassenger = document.getElementById("displayPassenger");
+    const flightStatus = document.getElementById("flightStatus");
+    const countdown = document.getElementById("countdown");
+
+    const trackProgress = document.getElementById("trackProgress");
+    const movingPlane = document.getElementById("movingPlane");
+    const progressPercent = document.getElementById("progressPercent");
+
+    const trackProgress2 = document.getElementById("trackProgress2");
+    const movingPlane2 = document.getElementById("movingPlane2");
+    const progressPercent2 = document.getElementById("progressPercent2");
+
     const resetButton = document.getElementById("resetButton");
 
-    // Correct flight number and date for this tracker.
     const correctFlightNumber = "LH441";
     const correctFlightDate = "2026-12-07";
 
-    form.addEventListener("submit", function (event) {
+    /*
+      Scheduled times are entered in UTC so they work consistently
+      regardless of the computer's local timezone.
+
+      First flight:
+      Departure: Dec 7, 2026 at 17:10 UTC
+      Arrival:   Dec 8, 2026 at 04:30 UTC
+
+      Second flight:
+      Departure: Dec 8, 2026 at 06:45 UTC
+      Arrival:   Dec 8, 2026 at 09:00 UTC
+    */
+
+    const flight1 = {
+      departure: Date.UTC(2026, 11, 7, 17, 10),
+      arrival: Date.UTC(2026, 11, 8, 4, 30)
+    };
+
+    const flight2 = {
+      departure: Date.UTC(2026, 11, 8, 6, 45),
+      arrival: Date.UTC(2026, 11, 8, 9, 0)
+    };
+
+    let animationInterval = null;
+
+    form.addEventListener("submit", function(event) {
       event.preventDefault();
 
-      const passengerName = passengerNameInput.value.trim();
+      const name = passengerNameInput.value.trim();
 
-      const enteredFlightNumber = flightNumberInput.value
+      const enteredFlight = flightNumberInput.value
         .trim()
         .toUpperCase()
         .replace(/\s+/g, "");
 
-      const enteredFlightDate = flightDateInput.value;
+      const enteredDate = flightDateInput.value;
 
       errorMessage.style.display = "none";
       errorMessage.textContent = "";
 
-      if (!passengerName) {
+      if (!name) {
         showError("Please enter the passenger's full name.");
         return;
       }
 
-      if (enteredFlightNumber !== correctFlightNumber) {
-        showError("Please enter the correct flight number: LH441.");
+      if (enteredFlight !== correctFlightNumber) {
+        showError("Please enter LH441 as the flight number.");
         return;
       }
 
-      if (enteredFlightDate !== correctFlightDate) {
-        showError("Please select the correct flight date: December 7, 2026.");
+      if (enteredDate !== correctFlightDate) {
+        showError("Please select December 7, 2026.");
         return;
       }
 
-      displayPassenger.textContent = passengerName;
+      displayPassenger.textContent = name;
 
       entryForm.style.display = "none";
       tracker.style.display = "block";
+
+      updateFlightAnimation();
+
+      if (animationInterval) {
+        clearInterval(animationInterval);
+      }
+
+      animationInterval = setInterval(updateFlightAnimation, 1000);
     });
 
     function showError(message) {
@@ -582,7 +682,109 @@
       errorMessage.style.display = "block";
     }
 
-    resetButton.addEventListener("click", function () {
+    function updateFlightAnimation() {
+      const now = Date.now();
+
+      const firstProgress = getProgress(
+        now,
+        flight1.departure,
+        flight1.arrival
+      );
+
+      const secondProgress = getProgress(
+        now,
+        flight2.departure,
+        flight2.arrival
+      );
+
+      setProgress(
+        firstProgress,
+        trackProgress,
+        movingPlane,
+        progressPercent
+      );
+
+      setProgress(
+        secondProgress,
+        trackProgress2,
+        movingPlane2,
+        progressPercent2
+      );
+
+      updateStatus(now);
+    }
+
+    function getProgress(now, departure, arrival) {
+      if (now <= departure) {
+        return 0;
+      }
+
+      if (now >= arrival) {
+        return 1;
+      }
+
+      return (now - departure) / (arrival - departure);
+    }
+
+    function setProgress(progress, line, plane, percentLabel) {
+      const percent = Math.round(progress * 100);
+
+      line.style.width = percent + "%";
+      plane.style.left = percent + "%";
+      percentLabel.textContent = percent + "%";
+    }
+
+    function updateStatus(now) {
+      if (now < flight1.departure) {
+        flightStatus.textContent = "Scheduled";
+        countdown.textContent =
+          "Departure in " + formatDuration(flight1.departure - now);
+      } else if (now < flight1.arrival) {
+        flightStatus.textContent = "In Air";
+        countdown.textContent =
+          "Arrival in " + formatDuration(flight1.arrival - now);
+      } else if (now < flight2.departure) {
+        flightStatus.textContent = "Stopover";
+        countdown.textContent =
+          "Connection in Frankfurt";
+      } else if (now < flight2.arrival) {
+        flightStatus.textContent = "Connecting Flight In Air";
+        countdown.textContent =
+          "Rome arrival in " + formatDuration(flight2.arrival - now);
+      } else {
+        flightStatus.textContent = "Landed";
+        countdown.textContent = "Journey completed";
+      }
+    }
+
+    function formatDuration(milliseconds) {
+      const totalSeconds = Math.max(
+        0,
+        Math.floor(milliseconds / 1000)
+      );
+
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      if (days > 0) {
+        return days + "d " + hours + "h " + minutes + "m";
+      }
+
+      if (hours > 0) {
+        return hours + "h " + minutes + "m " + seconds + "s";
+      }
+
+      return minutes + "m " + seconds + "s";
+    }
+
+    resetButton.addEventListener("click", function() {
+      if (animationInterval) {
+        clearInterval(animationInterval);
+        animationInterval = null;
+      }
+
       tracker.style.display = "none";
       entryForm.style.display = "block";
 
@@ -590,7 +792,6 @@
 
       errorMessage.style.display = "none";
       errorMessage.textContent = "";
-
       displayPassenger.textContent = "";
     });
   </script>
